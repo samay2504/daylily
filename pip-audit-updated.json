@@ -1,0 +1,20 @@
+Name         Version ID                  Fix Versions
+------------ ------- ------------------- ------------
+h11          0.14.0  GHSA-vqfr-h8mv-ghfj 0.16.0
+jupyter-core 5.7.2   GHSA-33p9-3p43-82vq 5.8.1
+requests     2.32.3  GHSA-9hjg-9r4m-mvj7 2.32.4
+torch        2.4.0   PYSEC-2025-41       2.6.0
+torch        2.4.0   PYSEC-2024-259      2.5.0
+torch        2.4.0   GHSA-3749-ghw9-m3mg 2.7.1rc1
+torch        2.4.0   GHSA-887c-mr87-cxwp
+tornado      6.4.2   GHSA-7cx3-6m66-7c5m 6.5
+urllib3      2.2.3   GHSA-48p4-8xcf-vxj5 2.5.0
+urllib3      2.2.3   GHSA-pq67-6m6q-mj2v 2.5.0
+werkzeug     3.0.3   GHSA-f9vj-2wh5-fj8j 3.0.6
+werkzeug     3.0.3   GHSA-q34m-jh98-gwm2 3.0.6
+Name           Skip Reason
+-------------- ------------------------------------------------------------------------------------
+daylily        Dependency not found on PyPI and could not be audited: daylily (0.1.0)
+en-core-web-lg Dependency not found on PyPI and could not be audited: en-core-web-lg (3.8.0)
+en-core-web-sm Dependency not found on PyPI and could not be audited: en-core-web-sm (3.8.0)
+torch-scatter  Dependency not found on PyPI and could not be audited: torch-scatter (2.1.2+pt24cpu)

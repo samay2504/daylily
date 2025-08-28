@@ -1,10 +1,10 @@
 """
 Model loading and device management for Daylily AI Avatar.
 
-Handles dynamic device selection, model versioning, and deterministic execution.
+Handles dynamic device selection, model versioning, and 
+deterministic execution.
 """
 
-import os
 import logging
 import hashlib
 from pathlib import Path
@@ -15,7 +15,6 @@ from enum import Enum
 import torch
 import torch.backends.cudnn
 from diffusers import StableDiffusionPipeline, DiffusionPipeline
-from transformers import pipeline as hf_pipeline
 
 logger = logging.getLogger(__name__)
 

@@ -1,22 +1,24 @@
 # Core ML and serving dependencies
 # Note: Install PyTorch with CUDA separately using:
 # pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu129
-torch>=2.2.1
-torchvision>=0.17.1
+torch>=2.8.0  # Updated to resolve multiple CVEs
+torchvision>=0.23.0  # Updated for torch compatibility
+torchaudio>=2.8.0  # Updated for torch compatibility
 diffusers==0.27.2
-transformers==4.38.2
+transformers>=4.53.0  # Fixed: upgraded from 4.38.2 to resolve 11 CVEs
 accelerate==0.28.0
-safetensors==0.4.2
+safetensors>=0.4.3  # Updated: minimum version for transformers compatibility
 
 # API and web serving
-fastapi==0.110.0
+fastapi>=0.116.1  # Updated for starlette compatibility
 uvicorn[standard]==0.28.0
 websockets==12.0
 pydantic==2.6.3
-python-multipart==0.0.9
+python-multipart>=0.0.18  # Fixed: upgraded from 0.0.9 to resolve GHSA-59g5-xgcq-4qw3
+starlette>=0.47.2  # Fixed: added explicit requirement to resolve GHSA-2jv5-9r88-3w3p
 
 # Image processing and utilities
-pillow==10.2.0
+pillow>=10.3.0  # Fixed: upgraded from 10.2.0 to resolve GHSA-44wm-f244-xhp3
 opencv-python==4.9.0.80
 numpy<2.0.0
 scipy==1.12.0
@@ -27,6 +29,9 @@ pytest-mock==3.12.0
 pytest-asyncio==0.23.5
 pytest-cov==4.0.0
 httpx==0.27.0
+requests>=2.32.4  # Fixed: upgraded to resolve GHSA-9hjg-9r4m-mvj7
+h11>=0.16.0  # Fixed: upgraded to resolve GHSA-vqfr-h8mv-ghfj
+jupyter-core>=5.8.1  # Fixed: upgraded to resolve GHSA-33p9-3p43-82vq
 
 # Code quality
 black==24.3.0
@@ -42,6 +47,9 @@ click==8.1.7
 # Monitoring and logging
 prometheus-client==0.20.0
 structlog==24.1.0
+tornado>=6.5  # Fixed: upgraded to resolve GHSA-7cx3-6m66-7c5m
+urllib3>=2.5.0  # Fixed: upgraded to resolve multiple CVEs
+werkzeug>=3.0.6  # Fixed: upgraded to resolve multiple CVEs
 
 # Optional performance optimizations
 # tensorrt>=8.6.0  # Uncomment for TensorRT support

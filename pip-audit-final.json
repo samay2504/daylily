@@ -1,0 +1,6 @@
+Name           Skip Reason
+-------------- ------------------------------------------------------------------------------------
+daylily        Dependency not found on PyPI and could not be audited: daylily (0.1.0)
+en-core-web-lg Dependency not found on PyPI and could not be audited: en-core-web-lg (3.8.0)
+en-core-web-sm Dependency not found on PyPI and could not be audited: en-core-web-sm (3.8.0)
+torch-scatter  Dependency not found on PyPI and could not be audited: torch-scatter (2.1.2+pt24cpu)
