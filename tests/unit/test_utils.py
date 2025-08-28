@@ -96,19 +96,19 @@ class TestUtils:
     def test_preprocess_image_from_path(self, mock_open):
         """Test image preprocessing from file path."""
         from src.app.utils import preprocess_image
-        
+
         # Mock PIL Image
         mock_image = Mock()
         mock_image.mode = "RGB"
         mock_image.resize.return_value = mock_image
         mock_open.return_value = mock_image
         
-        result = preprocess_image("/fake/path.jpg", target_size=(512, 512))
+        result = preprocess_image("/fake/path.jpg", target_size=(512, 512), normalize=False)
         
         mock_open.assert_called_once_with("/fake/path.jpg")
         mock_image.resize.assert_called_once()
         assert result == mock_image
-    
+
     def test_preprocess_image_convert_mode(self):
         """Test image preprocessing with mode conversion."""
         from src.app.utils import preprocess_image
@@ -121,10 +121,11 @@ class TestUtils:
         mock_rgb_image.resize.return_value = mock_rgb_image
         mock_image.convert.return_value = mock_rgb_image
         
-        result = preprocess_image(mock_image, target_size=(512, 512))
+        result = preprocess_image(mock_image, target_size=(512, 512), normalize=False)
         
         mock_image.convert.assert_called_once_with("RGB")
         mock_rgb_image.resize.assert_called_once()
+        assert result == mock_rgb_image
     
     def test_monitor_gpu_memory_no_cuda(self):
         """Test GPU memory monitoring without CUDA."""
@@ -264,15 +265,16 @@ class TestUtils:
         result = postprocess_image(mock_image, output_format="PIL")
         assert result == mock_image
     
-    @patch('src.app.utils.np.array')
-    def test_postprocess_image_numpy_input(self, mock_array):
+    def test_postprocess_image_numpy_input(self):
         """Test image postprocessing with numpy input."""
         from src.app.utils import postprocess_image
-        
-        mock_array.return_value = "numpy_result"
-        mock_image = Mock()
+        import numpy as np
+
+        # Create a mock numpy array
+        mock_image = np.array([[[1, 2, 3]]], dtype=np.uint8)
         
         result = postprocess_image(mock_image, output_format="numpy")
         
-        mock_array.assert_called_once_with(mock_image)
-        assert result == "numpy_result"
+        # For numpy input with numpy output, should return the same array
+        assert isinstance(result, np.ndarray)
+        assert result is mock_image

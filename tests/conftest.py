@@ -23,7 +23,8 @@ def temp_dir():
 @pytest.fixture
 def mock_cuda_available():
     """Mock CUDA availability."""
-    with pytest.mock.patch('torch.cuda.is_available', return_value=False):
+    from unittest.mock import patch
+    with patch('torch.cuda.is_available', return_value=False):
         yield
 
 
