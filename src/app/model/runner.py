@@ -320,8 +320,14 @@ class InferencePipeline:
             if isinstance(update_or_result, StreamingUpdate):
                 yield update_or_result
             else:
-                # Final result - we could store this if needed
-                pass
+                # Final result - yield it as completion update
+                yield StreamingUpdate(
+                    step=update_or_result.metadata.get('step', 0),
+                    total_steps=update_or_result.metadata.get('total_steps', 0),
+                    progress=1.0,
+                    stage="complete",
+                    result=update_or_result
+                )
     
     def get_pipeline_info(self) -> Dict[str, Any]:
         """Get information about the current pipeline."""
