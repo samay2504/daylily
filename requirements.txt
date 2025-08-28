@@ -1,6 +1,8 @@
 # Core ML and serving dependencies
-torch==2.2.1
-torchvision==0.17.1
+# Note: Install PyTorch with CUDA separately using:
+# pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu129
+torch>=2.2.1
+torchvision>=0.17.1
 diffusers==0.27.2
 transformers==4.38.2
 accelerate==0.28.0
@@ -16,7 +18,7 @@ python-multipart==0.0.9
 # Image processing and utilities
 pillow==10.2.0
 opencv-python==4.9.0.80
-numpy==1.26.4
+numpy<2.0.0
 scipy==1.12.0
 
 # Development and testing
