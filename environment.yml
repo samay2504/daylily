@@ -1,0 +1,13 @@
+name: daylily-dev
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11.8
+  - pip=24.0
+  - git=2.44.0
+  - cmake=3.28.3
+  - setuptools=69.2.0
+  - wheel=0.43.0
+  - pip:
+    - -r requirements.txt

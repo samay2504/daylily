@@ -1,0 +1,46 @@
+# Core ML and serving dependencies
+torch==2.2.1
+torchvision==0.17.1
+diffusers==0.27.2
+transformers==4.38.2
+accelerate==0.28.0
+safetensors==0.4.2
+
+# API and web serving
+fastapi==0.110.0
+uvicorn[standard]==0.28.0
+websockets==12.0
+pydantic==2.6.3
+python-multipart==0.0.9
+
+# Image processing and utilities
+pillow==10.2.0
+opencv-python==4.9.0.80
+numpy==1.26.4
+scipy==1.12.0
+
+# Development and testing
+pytest==8.1.1
+pytest-mock==3.12.0
+pytest-asyncio==0.23.5
+pytest-cov==4.0.0
+httpx==0.27.0
+
+# Code quality
+black==24.3.0
+flake8==7.0.0
+mypy==1.9.0
+isort==5.13.2
+
+# Configuration and environment
+python-dotenv==1.0.1
+pyyaml==6.0.1
+click==8.1.7
+
+# Monitoring and logging
+prometheus-client==0.20.0
+structlog==24.1.0
+
+# Optional performance optimizations
+# tensorrt>=8.6.0  # Uncomment for TensorRT support
+# onnxruntime-gpu>=1.17.0  # Uncomment for ONNX GPU support

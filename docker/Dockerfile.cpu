@@ -1,0 +1,43 @@
+# Lightweight CPU-only Dockerfile for Daylily AI Avatar
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+COPY environment.yml .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY src/ ./src/
+COPY scripts/ ./scripts/
+
+# Create non-root user
+RUN useradd -m -u 1000 daylily && chown -R daylily:daylily /app
+USER daylily
+
+# Expose port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Environment variables
+ENV PYTHONPATH=/app
+ENV WORKERS=1
+ENV HOST=0.0.0.0
+ENV PORT=8000
+ENV LOG_LEVEL=INFO
+
+# Run the application
+CMD ["python", "-m", "uvicorn", "src.app.server:app", "--host", "0.0.0.0", "--port", "8000"]

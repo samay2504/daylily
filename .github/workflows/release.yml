@@ -1,0 +1,287 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., v1.0.0)'
+        required: true
+        type: string
+
+env:
+  PYTHON_VERSION: "3.11"
+  REGISTRY: gcr.io
+
+jobs:
+  validate-release:
+    runs-on: ubuntu-latest
+    name: Validate Release
+    
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      is_prerelease: ${{ steps.version.outputs.is_prerelease }}
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Extract version
+      id: version
+      run: |
+        if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+          VERSION="${{ github.event.inputs.version }}"
+        else
+          VERSION="${GITHUB_REF#refs/tags/}"
+        fi
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        
+        if [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "is_prerelease=false" >> $GITHUB_OUTPUT
+        else
+          echo "is_prerelease=true" >> $GITHUB_OUTPUT
+        fi
+        
+        echo "Release version: $VERSION"
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+        pip install -r requirements.txt
+    
+    - name: Run validation tests
+      env:
+        CUDA_VISIBLE_DEVICES: ""
+      run: |
+        python -m pytest tests/unit/ tests/integration/ -x --tb=short
+
+  build-and-publish-images:
+    runs-on: ubuntu-latest
+    name: Build and Publish Docker Images
+    needs: validate-release
+    
+    permissions:
+      contents: read
+      id-token: write
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    
+    - name: Log in to Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: _json_key
+        password: ${{ secrets.GCP_SA_KEY }}
+    
+    - name: Extract metadata
+      id: meta
+      uses: docker/metadata-action@v5
+      with:
+        images: |
+          ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily
+        tags: |
+          type=ref,event=tag
+          type=raw,value=latest,enable={{is_default_branch}}
+          type=raw,value=${{ needs.validate-release.outputs.version }}
+    
+    - name: Build and push CPU image
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./docker/Dockerfile.cpu
+        push: true
+        platforms: linux/amd64,linux/arm64
+        tags: |
+          ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }}-cpu
+          ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily:latest-cpu
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+    
+    - name: Build and push GPU image
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./docker/Dockerfile.gpu
+        push: true
+        platforms: linux/amd64
+        tags: |
+          ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }}-gpu
+          ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }}
+          ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily:latest
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+  deploy-staging:
+    runs-on: ubuntu-latest
+    name: Deploy to Staging
+    needs: [validate-release, build-and-publish-images]
+    if: needs.validate-release.outputs.is_prerelease == 'false'
+    
+    environment: staging
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Google Cloud SDK
+      uses: google-github-actions/setup-gcloud@v1
+      with:
+        service_account_key: ${{ secrets.GCP_SA_KEY }}
+        project_id: ${{ secrets.GCP_PROJECT_ID }}
+    
+    - name: Configure Docker for GCR
+      run: gcloud auth configure-docker
+    
+    - name: Deploy to Cloud Run (Staging)
+      run: |
+        gcloud run deploy daylily-staging \
+          --image ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }} \
+          --region us-central1 \
+          --platform managed \
+          --allow-unauthenticated \
+          --memory 8Gi \
+          --cpu 4 \
+          --gpu-type nvidia-l4 \
+          --gpu 1 \
+          --max-instances 5 \
+          --set-env-vars LOG_LEVEL=INFO,DEFAULT_MODEL=segmind/tiny-sd \
+          --timeout 300
+    
+    - name: Run staging tests
+      run: |
+        STAGING_URL=$(gcloud run services describe daylily-staging --region us-central1 --format 'value(status.url)')
+        echo "Testing staging deployment at: $STAGING_URL"
+        
+        # Wait for deployment
+        sleep 30
+        
+        # Health check
+        curl -f "$STAGING_URL/health" | jq .
+        
+        # System info check
+        curl -f "$STAGING_URL/system" | jq .
+        
+        echo "Staging deployment successful!"
+
+  create-release:
+    runs-on: ubuntu-latest
+    name: Create GitHub Release
+    needs: [validate-release, build-and-publish-images]
+    
+    permissions:
+      contents: write
+    
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Generate changelog
+      id: changelog
+      run: |
+        # Generate changelog since last tag
+        LAST_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+        if [ -n "$LAST_TAG" ]; then
+          CHANGELOG=$(git log --pretty=format:"- %s" $LAST_TAG..HEAD)
+        else
+          CHANGELOG=$(git log --pretty=format:"- %s" --max-count=20)
+        fi
+        
+        echo "changelog<<EOF" >> $GITHUB_OUTPUT
+        echo "$CHANGELOG" >> $GITHUB_OUTPUT
+        echo "EOF" >> $GITHUB_OUTPUT
+    
+    - name: Create release package
+      run: |
+        mkdir -p release/
+        
+        # Create source package
+        tar -czf release/daylily-${{ needs.validate-release.outputs.version }}-source.tar.gz \
+          --exclude='.git' \
+          --exclude='__pycache__' \
+          --exclude='*.pyc' \
+          --exclude='node_modules' \
+          .
+        
+        # Create deployment scripts
+        cp deploy/cloudrun/deploy_cloudrun.sh release/
+        cp scripts/bench.py release/
+        
+        # Create checksums
+        cd release/
+        sha256sum * > checksums.txt
+    
+    - name: Create GitHub Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ needs.validate-release.outputs.version }}
+        release_name: Daylily AI Avatar ${{ needs.validate-release.outputs.version }}
+        body: |
+          ## Daylily AI Avatar Release ${{ needs.validate-release.outputs.version }}
+          
+          ### Changes
+          ${{ steps.changelog.outputs.changelog }}
+          
+          ### Docker Images
+          - CPU: `gcr.io/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }}-cpu`
+          - GPU: `gcr.io/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }}`
+          
+          ### Deployment
+          ```bash
+          # Deploy to Google Cloud Run
+          ./deploy_cloudrun.sh --project YOUR_PROJECT --image gcr.io/${{ secrets.GCP_PROJECT_ID }}/daylily:${{ needs.validate-release.outputs.version }}
+          ```
+          
+          ### Performance
+          Run benchmarks with:
+          ```bash
+          python bench.py --device cuda --output results
+          ```
+        draft: false
+        prerelease: ${{ needs.validate-release.outputs.is_prerelease == 'true' }}
+    
+    - name: Upload release assets
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: release/daylily-${{ needs.validate-release.outputs.version }}-source.tar.gz
+        asset_name: daylily-${{ needs.validate-release.outputs.version }}-source.tar.gz
+        asset_content_type: application/gzip
+
+  notify-completion:
+    runs-on: ubuntu-latest
+    name: Notify Release Completion
+    needs: [validate-release, create-release, deploy-staging]
+    if: always()
+    
+    steps:
+    - name: Notify success
+      if: ${{ needs.create-release.result == 'success' }}
+      run: |
+        echo "🎉 Release ${{ needs.validate-release.outputs.version }} completed successfully!"
+        echo "✅ Docker images published"
+        echo "✅ GitHub release created"
+        if [ "${{ needs.deploy-staging.result }}" == "success" ]; then
+          echo "✅ Staging deployment successful"
+        fi
+    
+    - name: Notify failure
+      if: ${{ needs.create-release.result == 'failure' || needs.deploy-staging.result == 'failure' }}
+      run: |
+        echo "❌ Release ${{ needs.validate-release.outputs.version }} failed!"
+        echo "Please check the workflow logs for details."
+        exit 1

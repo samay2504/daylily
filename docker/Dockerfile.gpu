@@ -1,0 +1,87 @@
+# GPU-optimized Dockerfile for Daylily AI Avatar
+FROM nvidia/cuda:12.1-devel-ubuntu22.04
+
+# Prevent interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3.11 \
+    python3.11-dev \
+    python3-pip \
+    git \
+    wget \
+    curl \
+    build-essential \
+    cmake \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create symbolic links for python
+RUN ln -sf /usr/bin/python3.11 /usr/bin/python3 && \
+    ln -sf /usr/bin/python3.11 /usr/bin/python
+
+# Upgrade pip
+RUN python3 -m pip install --upgrade pip
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+COPY environment.yml .
+
+# Install PyTorch with CUDA 12.1 support
+RUN pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# Install other Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install optional GPU optimizations
+RUN pip install --no-cache-dir \
+    xformers \
+    accelerate
+
+# Copy application code
+COPY src/ ./src/
+COPY scripts/ ./scripts/
+COPY deploy/ ./deploy/
+
+# Create cache directories
+RUN mkdir -p /app/.cache/daylily && \
+    mkdir -p /app/models
+
+# Create non-root user for security
+RUN useradd -m -u 1000 daylily && \
+    chown -R daylily:daylily /app
+USER daylily
+
+# Set Python path
+ENV PYTHONPATH=/app
+ENV CUDA_VISIBLE_DEVICES=0
+ENV PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512
+
+# Expose port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Environment variables for production
+ENV WORKERS=1
+ENV HOST=0.0.0.0
+ENV PORT=8000
+ENV LOG_LEVEL=INFO
+ENV DEFAULT_MODEL=segmind/tiny-sd
+
+# Warm up the GPU (optional)
+RUN python3 -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')" || true
+
+# Run the application
+CMD ["python", "-m", "uvicorn", "src.app.server:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

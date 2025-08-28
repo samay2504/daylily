@@ -1,0 +1,23 @@
+diff --git a/src/cli/demo_cli.py b/src/cli/demo_cli.py
+index 1234567..abcdefg 100644
+--- a/src/cli/demo_cli.py
++++ b/src/cli/demo_cli.py
+@@ -45,7 +45,7 @@ def run_demo(model_name: str = "tiny-stable-diffusion", prompt: str = None):
+         # Use provided prompt or default
+         if prompt is None:
+-            prompt = "A professional business avatar, photorealistic, confident smile, professional lighting, corporate headshot style"
++            prompt = "A professional AI assistant avatar, friendly appearance, modern digital art style, high quality"
+         
+         print(f"\nGenerating image with prompt: '{prompt}'")
+         
+@@ -67,6 +67,10 @@ def run_demo(model_name: str = "tiny-stable-diffusion", prompt: str = None):
+         print(f"Steps completed: {result.steps_completed}")
+         print(f"Seed used: {result.seed}")
+         
++        # Print additional performance metrics
++        print(f"Model device: {result.metadata.get('device', 'unknown')}")
++        print(f"Memory usage: {result.metadata.get('memory_usage', 0):.2f} GB")
++        
+         # Save result
+         output_dir = Path("demo_output")
+         output_dir.mkdir(exist_ok=True)
