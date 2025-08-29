@@ -1,0 +1,437 @@
+[1mscripts/apply_patch.py[m[36m:[m12[36m:[m1[36m:[m [1m[31mF401[m 'shutil' imported but unused
+[1mscripts/apply_patch.py[m[36m:[m15[36m:[m1[36m:[m [1m[31mF401[m 'tempfile' imported but unused
+[1mscripts/apply_patch.py[m[36m:[m121[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m127[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m129[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m145[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m167[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m273[36m:[m17[36m:[m [1m[31mF841[m local variable 'result' is assigned to but never used
+[1mscripts/apply_patch.py[m[36m:[m273[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m288[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m303[36m:[m13[36m:[m [1m[31mE722[m do not use bare 'except'
+[1mscripts/apply_patch.py[m[36m:[m315[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m317[36m:[m17[36m:[m [1m[31mE722[m do not use bare 'except'
+[1mscripts/apply_patch.py[m[36m:[m359[36m:[m80[36m:[m [1m[31mE501[m line too long (103 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m367[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m377[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m379[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m389[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m390[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m392[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m395[36m:[m5[36m:[m [1m[31mF841[m local variable 'list_parser' is assigned to but never used
+[1mscripts/apply_patch.py[m[36m:[m398[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m411[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/apply_patch.py[m[36m:[m412[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/bench.py[m[36m:[m5[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mscripts/bench.py[m[36m:[m15[36m:[m1[36m:[m [1m[31mF401[m 'typing.Any' imported but unused
+[1mscripts/bench.py[m[36m:[m22[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1mscripts/bench.py[m[36m:[m23[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1mscripts/bench.py[m[36m:[m28[36m:[m1[36m:[m [1m[31mF401[m 'src.app.utils.PerformanceProfiler' imported but unused
+[1mscripts/bench.py[m[36m:[m28[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1mscripts/bench.py[m[36m:[m78[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m92[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/bench.py[m[36m:[m95[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m103[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/bench.py[m[36m:[m111[36m:[m17[36m:[m [1m[31mF841[m local variable 'result' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m144[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m168[36m:[m9[36m:[m [1m[31mF841[m local variable 'result' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m183[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/bench.py[m[36m:[m185[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/bench.py[m[36m:[m212[36m:[m13[36m:[m [1m[31mF841[m local variable 'inference_time' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m222[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mscripts/bench.py[m[36m:[m305[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mscripts/bench.py[m[36m:[m306[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mscripts/bench.py[m[36m:[m307[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mscripts/bench.py[m[36m:[m320[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/bench.py[m[36m:[m334[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m376[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/bench.py[m[36m:[m378[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mscripts/bench.py[m[36m:[m380[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mscripts/bench.py[m[36m:[m382[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m387[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mscripts/bench.py[m[36m:[m390[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mscripts/bench.py[m[36m:[m393[36m:[m17[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m394[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mscripts/bench.py[m[36m:[m395[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/bench.py[m[36m:[m396[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m399[36m:[m17[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m404[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m408[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mscripts/bench.py[m[36m:[m414[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m419[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mscripts/bench.py[m[36m:[m427[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m428[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mscripts/bench.py[m[36m:[m431[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mscripts/bench.py[m[36m:[m436[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m437[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mscripts/bench.py[m[36m:[m439[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/bench.py[m[36m:[m440[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m442[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mscripts/bench.py[m[36m:[m468[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/bench.py[m[36m:[m492[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mscripts/bench.py[m[36m:[m511[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mscripts/run_local.py[m[36m:[m30[36m:[m9[36m:[m [1m[31mF401[m 'src.app.server.app' imported but unused
+[1mscripts/run_local.py[m[36m:[m38[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mscripts/run_local.py[m[36m:[m73[36m:[m11[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/run_local.py[m[36m:[m109[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mscripts/run_local.py[m[36m:[m111[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mscripts/run_local.py[m[36m:[m112[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mscripts/run_local.py[m[36m:[m119[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m11[36m:[m1[36m:[m [1m[31mF401[m 'json' imported but unused
+[1msrc/app\model\hf_manager.py[m[36m:[m14[36m:[m1[36m:[m [1m[31mF401[m 'dataclasses.asdict' imported but unused
+[1msrc/app\model\hf_manager.py[m[36m:[m15[36m:[m1[36m:[m [1m[31mF401[m 'pathlib.Path' imported but unused
+[1msrc/app\model\hf_manager.py[m[36m:[m16[36m:[m1[36m:[m [1m[31mF401[m 'typing.Union' imported but unused
+[1msrc/app\model\hf_manager.py[m[36m:[m19[36m:[m1[36m:[m [1m[31mF401[m 'huggingface_hub.hf_hub_download' imported but unused
+[1msrc/app\model\hf_manager.py[m[36m:[m20[36m:[m1[36m:[m [1m[31mF401[m 'huggingface_hub.utils.RevisionNotFoundError' imported but unused
+[1msrc/app\model\hf_manager.py[m[36m:[m20[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m96[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m121[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m128[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m153[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m158[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m193[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m200[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m202[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m247[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m278[36m:[m80[36m:[m [1m[31mE501[m line too long (104 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m407[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m418[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m422[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\hf_manager.py[m[36m:[m436[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m4[36m:[m56[36m:[m [1m[31mW291[m trailing whitespace
+[1msrc/app\model\loader.py[m[36m:[m20[36m:[m1[36m:[m [1m[31mF401[m '.hf_manager.HuggingFaceManager' imported but unused
+[1msrc/app\model\loader.py[m[36m:[m78[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m89[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m105[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m108[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m118[36m:[m80[36m:[m [1m[31mE501[m line too long (91 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m145[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m147[36m:[m13[36m:[m [1m[31mE722[m do not use bare 'except'
+[1msrc/app\model\loader.py[m[36m:[m150[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m180[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m197[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m205[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m228[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m250[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m259[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m323[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m358[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m365[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m366[36m:[m80[36m:[m [1m[31mE501[m line too long (92 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m374[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m390[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m417[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m422[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m427[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m430[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m437[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m487[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m489[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m490[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\loader.py[m[36m:[m493[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m4[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m165[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m227[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m236[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m238[36m:[m80[36m:[m [1m[31mE501[m line too long (94 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m249[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m265[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m278[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m297[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\model\runner.py[m[36m:[m406[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\server.py[m[36m:[m7[36m:[m1[36m:[m [1m[31mF401[m 'asyncio' imported but unused
+[1msrc/app\server.py[m[36m:[m8[36m:[m1[36m:[m [1m[31mF401[m 'json' imported but unused
+[1msrc/app\server.py[m[36m:[m9[36m:[m1[36m:[m [1m[31mF401[m 'logging' imported but unused
+[1msrc/app\server.py[m[36m:[m15[36m:[m1[36m:[m [1m[31mF401[m 'typing.Union' imported but unused
+[1msrc/app\server.py[m[36m:[m22[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m23[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m31[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m32[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m33[36m:[m1[36m:[m [1m[31mF401[m 'fastapi.responses.JSONResponse' imported but unused
+[1msrc/app\server.py[m[36m:[m33[36m:[m1[36m:[m [1m[31mF401[m 'fastapi.responses.StreamingResponse' imported but unused
+[1msrc/app\server.py[m[36m:[m33[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m33[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\server.py[m[36m:[m34[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m35[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m36[36m:[m1[36m:[m [1m[31mF401[m 'prometheus_client.Counter' imported but unused
+[1msrc/app\server.py[m[36m:[m36[36m:[m1[36m:[m [1m[31mF401[m 'prometheus_client.Gauge' imported but unused
+[1msrc/app\server.py[m[36m:[m36[36m:[m1[36m:[m [1m[31mF401[m 'prometheus_client.Histogram' imported but unused
+[1msrc/app\server.py[m[36m:[m36[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m43[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m45[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m46[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m47[36m:[m1[36m:[m [1m[31mF401[m '.model.runner.StreamingUpdate' imported but unused
+[1msrc/app\server.py[m[36m:[m47[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m48[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m85[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/app\server.py[m[36m:[m91[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\server.py[m[36m:[m102[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\server.py[m[36m:[m279[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\server.py[m[36m:[m317[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\server.py[m[36m:[m328[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\server.py[m[36m:[m333[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\server.py[m[36m:[m401[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\server.py[m[36m:[m433[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\server.py[m[36m:[m436[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1msrc/app\server.py[m[36m:[m455[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/app\server.py[m[36m:[m472[36m:[m80[36m:[m [1m[31mE501[m line too long (97 > 79 characters)
+[1msrc/app\server.py[m[36m:[m475[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\server.py[m[36m:[m496[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\server.py[m[36m:[m515[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\server.py[m[36m:[m529[36m:[m41[36m:[m [1m[31mE203[m whitespace before ':'
+[1msrc/app\server.py[m[36m:[m532[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1msrc/app\server.py[m[36m:[m584[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\server.py[m[36m:[m587[36m:[m80[36m:[m [1m[31mE501[m line too long (94 > 79 characters)
+[1msrc/app\server.py[m[36m:[m600[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/app\server.py[m[36m:[m623[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\server.py[m[36m:[m631[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/app\server.py[m[36m:[m639[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\server.py[m[36m:[m648[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/app\server.py[m[36m:[m655[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\server.py[m[36m:[m665[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/app\server.py[m[36m:[m672[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\server.py[m[36m:[m683[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\server.py[m[36m:[m696[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\utils.py[m[36m:[m20[36m:[m1[36m:[m [1m[31mF401[m 'PIL.ImageOps' imported but unused
+[1msrc/app\utils.py[m[36m:[m65[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/app\utils.py[m[36m:[m71[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/app\utils.py[m[36m:[m110[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\utils.py[m[36m:[m234[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/app\utils.py[m[36m:[m335[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m9[36m:[m1[36m:[m [1m[31mF401[m 'logging' imported but unused
+[1msrc/cli\demo_cli.py[m[36m:[m19[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m20[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m21[36m:[m1[36m:[m [1m[31mF401[m 'src.app.model.runner.InferenceConfig' imported but unused
+[1msrc/cli\demo_cli.py[m[36m:[m21[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m26[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m114[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m120[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m145[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m180[36m:[m80[36m:[m [1m[31mE501[m line too long (135 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m196[36m:[m80[36m:[m [1m[31mE501[m line too long (125 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m202[36m:[m15[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1msrc/cli\demo_cli.py[m[36m:[m237[36m:[m80[36m:[m [1m[31mE501[m line too long (89 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m280[36m:[m80[36m:[m [1m[31mE501[m line too long (94 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m302[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m311[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m315[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m330[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m348[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m354[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m362[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m373[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m382[36m:[m9[36m:[m [1m[31mF811[m redefinition of unused 'logging' from line 9
+[1mtests/conftest.py[m[36m:[m8[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/integration\test_api_models.py[m[36m:[m5[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/integration\test_api_models.py[m[36m:[m172[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m182[36m:[m40[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m186[36m:[m32[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m187[36m:[m52[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m191[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m205[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m209[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m246[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m253[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m269[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m281[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m425[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_api_models.py[m[36m:[m428[36m:[m48[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m445[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m8[36m:[m1[36m:[m [1m[31mF401[m 'sys' imported but unused
+[1mtests/integration\test_cli_integration.py[m[36m:[m9[36m:[m1[36m:[m [1m[31mF401[m 'io.StringIO' imported but unused
+[1mtests/integration\test_cli_integration.py[m[36m:[m10[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.call' imported but unused
+[1mtests/integration\test_cli_integration.py[m[36m:[m15[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m61[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m76[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m76[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m91[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m91[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m93[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m134[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m137[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m138[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m149[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m155[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m157[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m163[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m205[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m211[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m235[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m235[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m236[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m247[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m253[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m277[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m277[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m278[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m288[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m294[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m316[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m316[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m317[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m323[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m329[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m330[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m359[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m367[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m373[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m394[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m397[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m397[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m398[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m409[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m415[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m432[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m440[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m446[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m452[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m469[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m494[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m495[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m512[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m518[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m520[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m527[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m584[36m:[m9[36m:[m [1m[31mF841[m local variable 'runner' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m587[36m:[m61[36m:[m [1m[31mF841[m local variable 'mock_print_info' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m643[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m647[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m648[36m:[m58[36m:[m [1m[31mF841[m local variable 'mock_utils' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m682[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m683[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m684[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m701[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m702[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m705[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m707[36m:[m58[36m:[m [1m[31mF841[m local variable 'mock_utils' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m742[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m745[36m:[m17[36m:[m [1m[31mF401[m 'src.cli.demo_cli.main' imported but unused
+[1mtests/integration\test_cli_integration.py[m[36m:[m765[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m766[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m780[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m781[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m784[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m790[36m:[m80[36m:[m [1m[31mE501[m line too long (93 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m791[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m798[36m:[m80[36m:[m [1m[31mE501[m line too long (118 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m810[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m813[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_model_integration.py[m[36m:[m8[36m:[m1[36m:[m [1m[31mF401[m 'os' imported but unused
+[1mtests/integration\test_model_integration.py[m[36m:[m11[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/integration\test_model_integration.py[m[36m:[m33[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m118[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m119[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m122[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m178[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m204[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m254[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m270[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m282[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m343[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m411[36m:[m9[36m:[m [1m[31mF401[m 'base64' imported but unused
+[1mtests/integration\test_model_integration.py[m[36m:[m412[36m:[m9[36m:[m [1m[31mF401[m 'io' imported but unused
+[1mtests/integration\test_model_integration.py[m[36m:[m442[36m:[m13[36m:[m [1m[31mF401[m 'base64' imported but unused
+[1mtests/integration\test_model_integration.py[m[36m:[m443[36m:[m13[36m:[m [1m[31mF401[m 'io' imported but unused
+[1mtests/integration\test_model_integration.py[m[36m:[m455[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m567[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m570[36m:[m80[36m:[m [1m[31mE501[m line too long (84 > 79 characters)
+[1mtests/integration\test_model_integration.py[m[36m:[m600[36m:[m48[36m:[m [1m[31mF841[m local variable 'mock_empty_cache' is assigned to but never used
+[1mtests/integration\test_model_integration.py[m[36m:[m621[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m8[36m:[m1[36m:[m [1m[31mF401[m 'asyncio' imported but unused
+[1mtests/integration\test_server_endpoints.py[m[36m:[m9[36m:[m1[36m:[m [1m[31mF401[m 'json' imported but unused
+[1mtests/integration\test_server_endpoints.py[m[36m:[m46[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m66[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m144[36m:[m80[36m:[m [1m[31mE501[m line too long (144 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m207[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m212[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m221[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m230[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m273[36m:[m80[36m:[m [1m[31mE501[m line too long (89 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m275[36m:[m21[36m:[m [1m[31mF841[m local variable 'e' is assigned to but never used
+[1mtests/integration\test_server_endpoints.py[m[36m:[m292[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m295[36m:[m80[36m:[m [1m[31mE501[m line too long (95 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m310[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m313[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m383[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m389[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m6[36m:[m1[36m:[m [1m[31mF401[m 'pathlib.Path' imported but unused
+[1mtests/unit\test_hf_manager.py[m[36m:[m7[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/unit\test_hf_manager.py[m[36m:[m39[36m:[m17[36m:[m [1m[31mF841[m local variable 'manager' is assigned to but never used
+[1mtests/unit\test_hf_manager.py[m[36m:[m105[36m:[m41[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m116[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m122[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m142[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m172[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m174[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m197[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m199[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m202[36m:[m48[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m203[36m:[m50[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m204[36m:[m49[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m205[36m:[m53[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m228[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m230[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m233[36m:[m48[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m234[36m:[m50[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m235[36m:[m49[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m236[36m:[m53[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m259[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m291[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m5[36m:[m1[36m:[m [1m[31mF401[m 'pathlib.Path' imported but unused
+[1mtests/unit\test_loader.py[m[36m:[m6[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/unit\test_loader.py[m[36m:[m20[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m32[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m64[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m78[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m106[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m127[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m147[36m:[m80[36m:[m [1m[31mE501[m line too long (87 > 79 characters)
+[1mtests/unit\test_loader.py[m[36m:[m154[36m:[m17[36m:[m [1m[31mF841[m local variable 'loader' is assigned to but never used
+[1mtests/unit\test_loader_hf.py[m[36m:[m5[36m:[m1[36m:[m [1m[31mF401[m 'pathlib.Path' imported but unused
+[1mtests/unit\test_loader_hf.py[m[36m:[m6[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/unit\test_loader_hf.py[m[36m:[m44[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m50[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m71[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m102[36m:[m80[36m:[m [1m[31mE501[m line too long (82 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m105[36m:[m44[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m105[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m106[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m110[36m:[m53[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m114[36m:[m54[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m127[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m151[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m159[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m177[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m180[36m:[m80[36m:[m [1m[31mE501[m line too long (83 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m204[36m:[m39[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m259[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/unit\test_loader_hf.py[m[36m:[m286[36m:[m44[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m287[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m307[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m318[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m319[36m:[m48[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m320[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m321[36m:[m42[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m335[36m:[m39[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m336[36m:[m42[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_runner.py[m[36m:[m5[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.MagicMock' imported but unused
+[1mtests/unit\test_runner.py[m[36m:[m9[36m:[m1[36m:[m [1m[31mF401[m 'torch' imported but unused
+[1mtests/unit\test_runner.py[m[36m:[m204[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m5[36m:[m1[36m:[m [1m[31mF401[m 'json' imported but unused
+[1mtests/unit\test_utils.py[m[36m:[m6[36m:[m1[36m:[m [1m[31mF401[m 'tempfile' imported but unused
+[1mtests/unit\test_utils.py[m[36m:[m7[36m:[m1[36m:[m [1m[31mF401[m 'pathlib.Path' imported but unused
+[1mtests/unit\test_utils.py[m[36m:[m8[36m:[m1[36m:[m [1m[31mF401[m 'unittest.mock.mock_open' imported but unused
+[1mtests/unit\test_utils.py[m[36m:[m39[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m91[36m:[m50[36m:[m [1m[31mF841[m local variable 'timer' is assigned to but never used
+[1mtests/unit\test_utils.py[m[36m:[m98[36m:[m47[36m:[m [1m[31mF811[m redefinition of unused 'mock_open' from line 8
+[1mtests/unit\test_utils.py[m[36m:[m128[36m:[m80[36m:[m [1m[31mE501[m line too long (86 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m138[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m144[36m:[m80[36m:[m [1m[31mE501[m line too long (81 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m145[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m146[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
+[1mtests/unit\test_utils.py[m[36m:[m262[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtools/find_incomplete.py[m[36m:[m4[36m:[m80[36m:[m [1m[31mE501[m line too long (91 > 79 characters)
+[1mtools/find_incomplete.py[m[36m:[m7[36m:[m1[36m:[m [1m[31mF401[m 'os' imported but unused
+[1mtools/find_incomplete.py[m[36m:[m72[36m:[m80[36m:[m [1m[31mE501[m line too long (88 > 79 characters)
+[1mtools/find_incomplete.py[m[36m:[m116[36m:[m80[36m:[m [1m[31mE501[m line too long (80 > 79 characters)
+[1mtools/find_incomplete.py[m[36m:[m123[36m:[m80[36m:[m [1m[31mE501[m line too long (85 > 79 characters)
