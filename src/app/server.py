@@ -146,10 +146,10 @@ async def lifespan(app: FastAPI):
         inference_pipeline = InferencePipeline(model_loader)
         
         # Load default model if specified
-        default_model = os.getenv("DEFAULT_MODEL", "stabilityai/stable-diffusion-2-1")
+        default_model = os.getenv("DEFAULT_MODEL", "stabilityai/stable-diffusion-2-1-base")
         if default_model:
             logger.info(f"Loading default model: {default_model}")
-            config = get_default_config("stable-diffusion-2-1")
+            config = get_default_config("stable-diffusion-2-1-base")
             config.model_id = default_model
             inference_pipeline.load_model(config)
         

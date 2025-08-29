@@ -65,7 +65,7 @@ def print_system_info():
 
 
 def run_demo(
-    model_name: str = "tiny-stable-diffusion", 
+    model_name: str = "stabilityai/stable-diffusion-2-1-base", 
     model_id: str = None,
     use_safetensors: bool = True,
     adapter_lora: str = None,
@@ -141,8 +141,8 @@ def run_demo(
             else:
                 # Use legacy model loading
                 config = get_default_config(model_name)
-                if model_name == "tiny-stable-diffusion":
-                    config.model_id = "segmind/tiny-sd"
+                # Set the model_id to the model_name directly for HF models
+                config.model_id = model_name
                 pipeline.load_model(config)
         
         print(f"Model loaded successfully on device: {model_loader.device}")
@@ -235,7 +235,7 @@ def run_demo(
 
 
 def run_streaming_demo(
-    model_name: str = "tiny-stable-diffusion", 
+    model_name: str = "stabilityai/stable-diffusion-2-1-base", 
     model_id: str = None,
     use_safetensors: bool = True,
     adapter_lora: str = None,
@@ -255,8 +255,8 @@ def run_streaming_demo(
         
         # Load model
         config = get_default_config(model_name)
-        if model_name == "tiny-stable-diffusion":
-            config.model_id = "segmind/tiny-sd"
+        # Set the model_id to the model_name directly for HF models
+        config.model_id = model_name
         pipeline.load_model(config)
         
         # Use provided prompt or default
@@ -322,8 +322,8 @@ def run_streaming_demo(
 def main():
     """Main entry point."""
     parser = argparse.ArgumentParser(description="Daylily AI Avatar Local Demo")
-    parser.add_argument("--model", default="tiny-stable-diffusion", 
-                       help="Model to use (default: tiny-stable-diffusion)")
+    parser.add_argument("--model", default="stabilityai/stable-diffusion-2-1-base", 
+                       help="Model to use (default: stabilityai/stable-diffusion-2-1-base)")
     parser.add_argument("--model-id", help="Hugging Face model ID (overrides --model)")
     parser.add_argument("--use-safetensors", action="store_true", default=True,
                        help="Use safetensors format if available (default: True)")
