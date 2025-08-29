@@ -120,6 +120,7 @@ markers = [
     "integration: marks tests as integration tests",
     "unit: marks tests as unit tests",
     "asyncio: marks tests as asyncio tests",
+    "hf: marks tests as Hugging Face integration tests",
 ]
 
 [tool.coverage.run]

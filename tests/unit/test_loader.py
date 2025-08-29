@@ -80,7 +80,7 @@ class TestModelLoader:
         
         checksum = loader._compute_model_checksum(test_file)
         assert isinstance(checksum, str)
-        assert len(checksum) == 16  # Truncated SHA256
+        assert len(checksum) == 64  # Full SHA256
     
     def test_model_unloading(self, mock_cuda_available):
         """Test model unloading functionality."""

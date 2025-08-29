@@ -138,14 +138,32 @@ class InferencePipeline:
         # Prepare inputs
         inputs = self._prepare_inputs(config)
         
-        # Use autocast for mixed precision if on CUDA
-        autocast_context = torch.autocast(device_type=self.device.type, dtype=torch.float16) \
-            if self.device.type == "cuda" else torch.no_grad()
-        
-        with autocast_context:
-            # Generate images
-            result = self.current_pipeline(**inputs)
-            images = result.images
+        # Generate images with proper error handling
+        try:
+            # Disable autocast to avoid potential NaN issues
+            with torch.no_grad():
+                result = self.current_pipeline(**inputs)
+                images = result.images
+                
+            # Validate images are not empty or corrupted
+            if not images or len(images) == 0:
+                raise RuntimeError("No images generated")
+                
+            # Check for invalid values in images
+            for i, img in enumerate(images):
+                if img is None:
+                    raise RuntimeError(f"Generated image {i} is None")
+                # Convert to numpy to check for invalid values
+                img_array = np.array(img)
+                if np.any(np.isnan(img_array)) or np.any(np.isinf(img_array)):
+                    logger.warning(f"Image {i} contains NaN or inf values, attempting to fix...")
+                    # Replace invalid values with zeros
+                    img_array = np.nan_to_num(img_array, nan=0.0, posinf=255.0, neginf=0.0)
+                    images[i] = Image.fromarray(img_array.astype(np.uint8))
+                    
+        except Exception as e:
+            logger.error(f"Error during image generation: {e}")
+            raise RuntimeError(f"Image generation failed: {str(e)}")
         
         inference_time = time.time() - start_time
         
@@ -190,37 +208,56 @@ class InferencePipeline:
         # Prepare inputs
         inputs = self._prepare_inputs(config)
         
-        # Create callback for streaming updates
+        # Create optimized callback for streaming updates
         def callback_fn(step: int, timestep: torch.Tensor, latents: torch.Tensor):
+            # Only process at specified intervals to reduce overhead
             if step % config.streaming_interval == 0:
                 elapsed = time.time() - start_time
                 progress = step / config.num_inference_steps
                 estimated_remaining = (elapsed / progress) - elapsed if progress > 0 else 0
                 
-                # Optionally decode intermediate latents for preview
+                # Optionally decode intermediate latents for preview (optimized)
                 intermediate_image = None
-                if hasattr(self.current_pipeline, 'vae') and step > 0:
+                # Only decode preview every 5 steps or at key milestones to reduce computation
+                should_decode = (step % 5 == 0 and step > 0) or step in [1, config.num_inference_steps // 4, config.num_inference_steps // 2, config.num_inference_steps * 3 // 4]
+                
+                if hasattr(self.current_pipeline, 'vae') and should_decode:
                     try:
                         with torch.no_grad():
-                            # Decode latents to image for preview
-                            latents_preview = latents.clone()
+                            # Use in-place operations where possible to save memory
+                            scaling_factor = self.current_pipeline.vae.config.scaling_factor
+                            latents_scaled = latents / scaling_factor
+                            
+                            # Decode with optimized settings
                             image = self.current_pipeline.vae.decode(
-                                latents_preview / self.current_pipeline.vae.config.scaling_factor,
+                                latents_scaled,
                                 return_dict=False
                             )[0]
-                            image = (image / 2 + 0.5).clamp(0, 1)
-                            image = image.cpu().permute(0, 2, 3, 1).float().numpy()
-                            image = Image.fromarray((image[0] * 255).astype(np.uint8))
+                            
+                            # Optimized image processing pipeline
+                            image = torch.clamp((image * 0.5 + 0.5), 0, 1)
+                            
+                            # Move to CPU and convert in one step
+                            image_np = image.cpu().permute(0, 2, 3, 1).float().numpy()[0]
+                            
+                            # Fast NaN/inf handling with numpy
+                            image_np = np.clip(np.nan_to_num(image_np, nan=0.5, posinf=1.0, neginf=0.0), 0, 1)
+                            
+                            # Convert to uint8 with optimized casting
+                            image_uint8 = (image_np * 255).astype(np.uint8, copy=False)
+                            image = Image.fromarray(image_uint8)
                             
                             if config.output_format == "base64":
+                                # Use faster PNG compression
                                 buffer = BytesIO()
-                                image.save(buffer, format="PNG")
+                                image.save(buffer, format="PNG", optimize=True, compress_level=1)
                                 intermediate_image = base64.b64encode(buffer.getvalue()).decode()
                             else:
                                 intermediate_image = image
                                 
                     except Exception as e:
                         logger.warning(f"Could not decode intermediate latents: {e}")
+                        intermediate_image = None
                 
                 update = StreamingUpdate(
                     step=step,
@@ -250,11 +287,9 @@ class InferencePipeline:
         
         inputs["callback"] = storing_callback
         
-        # Use autocast for mixed precision if on CUDA
-        autocast_context = torch.autocast(device_type=self.device.type, dtype=torch.float16) \
-            if self.device.type == "cuda" else torch.no_grad()
-        
-        with autocast_context:
+        # Use torch.no_grad() for better performance and stability in streaming
+        # Avoid autocast to prevent tensor corruption issues
+        with torch.no_grad():
             result = self.current_pipeline(**inputs)
             images = result.images
         
@@ -385,4 +420,20 @@ def optimize_for_quality(config: InferenceConfig) -> InferenceConfig:
     """Optimize inference config for quality over speed."""
     config.num_inference_steps = max(config.num_inference_steps, 30)
     config.guidance_scale = max(config.guidance_scale, 8.0)
+    return config
+
+
+def optimize_for_streaming(config: InferenceConfig) -> InferenceConfig:
+    """Optimize inference config for optimal streaming performance."""
+    # Balance between quality and performance for real-time updates
+    config.num_inference_steps = 16  # Optimized step count for streaming
+    config.guidance_scale = 6.0      # Balanced guidance scale
+    config.streaming_interval = 2    # More frequent updates for better UX
+    config.enable_streaming = True
+    
+    # Use smaller resolution if very large for better streaming performance
+    if config.width > 768 or config.height > 768:
+        config.width = min(config.width, 768)
+        config.height = min(config.height, 768)
+    
     return config

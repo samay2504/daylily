@@ -30,10 +30,8 @@ class TestModelLoaderIntegration:
         """Create mock model configuration."""
         return ModelConfig(
             model_id="test/model",
-            device=DeviceType.CPU,
-            precision="float32",
-            cache_dir=Path("./cache"),
-            safety_checker=True
+            device_type=DeviceType.CPU,
+            cache_dir=Path("./cache")
         )
     
     def test_device_detection_cpu_fallback(self, temp_cache_dir):
@@ -42,16 +40,22 @@ class TestModelLoaderIntegration:
         
         with patch('torch.cuda.is_available', return_value=False):
             device = loader._detect_device()
-            assert device == DeviceType.CPU
+            assert device.type == "cpu"  # torch.device.type returns string
     
     def test_device_detection_cuda_available(self, temp_cache_dir):
         """Test CUDA detection when available."""
         loader = ModelLoader(cache_dir=temp_cache_dir)
         
         with patch('torch.cuda.is_available', return_value=True), \
-             patch('torch.cuda.device_count', return_value=1):
+             patch('torch.cuda.device_count', return_value=1), \
+             patch('torch.cuda.get_device_name', return_value="Test GPU"), \
+             patch('torch.cuda.get_device_properties') as mock_props:
+            
+            # Mock GPU properties
+            mock_props.return_value.total_memory = 8 * 1024**3  # 8GB
+            
             device = loader._detect_device()
-            assert device == DeviceType.CUDA
+            assert device.type == "cuda"
     
     def test_device_detection_mps_available(self, temp_cache_dir):
         """Test MPS detection on Apple Silicon."""
@@ -60,7 +64,7 @@ class TestModelLoaderIntegration:
         with patch('torch.cuda.is_available', return_value=False), \
              patch('torch.backends.mps.is_available', return_value=True):
             device = loader._detect_device()
-            assert device == DeviceType.MPS
+            assert device.type == "mps"
     
     def test_deterministic_setup_cuda(self, temp_cache_dir):
         """Test deterministic execution setup for CUDA."""
@@ -131,7 +135,7 @@ class TestModelLoaderIntegration:
         
         config = ModelConfig(
             model_id="",
-            device=DeviceType.CPU,
+            device_type=DeviceType.CPU,
             precision="float32",
             cache_dir=temp_cache_dir
         )
@@ -163,7 +167,7 @@ class TestModelLoaderIntegration:
         
         config = ModelConfig(
             model_id="test/model",
-            device=DeviceType.CPU,
+            device_type=DeviceType.CPU,
             precision="float32",
             cache_dir=temp_cache_dir,
             safety_checker=False
@@ -245,7 +249,7 @@ class TestModelLoaderIntegration:
         loader = ModelLoader(cache_dir=temp_cache_dir)
         
         models = loader.list_loaded_models()
-        assert models == []
+        assert models == {}  # Should return empty dict, not list
     
     def test_list_loaded_models_with_models(self, temp_cache_dir, mock_model_config):
         """Test listing with loaded models."""
@@ -268,22 +272,26 @@ class TestModelLoaderIntegration:
         with patch('torch.cuda.is_available', return_value=False):
             info = loader.get_device_info()
             assert info["device"] == "cpu"
-            assert "memory_total" in info
+            assert info["device_type"] == "cpu"
     
     def test_get_device_info_cuda(self, temp_cache_dir):
         """Test device info for CUDA."""
-        loader = ModelLoader(cache_dir=temp_cache_dir)
-        
         with patch('torch.cuda.is_available', return_value=True), \
              patch('torch.cuda.device_count', return_value=1), \
-             patch('torch.cuda.get_device_properties') as mock_props:
+             patch('torch.cuda.get_device_name', return_value="Test GPU"), \
+             patch('torch.cuda.get_device_properties') as mock_props, \
+             patch('torch.cuda.memory_allocated', return_value=1024**3), \
+             patch('torch.cuda.memory_reserved', return_value=2*1024**3):
             
-            mock_props.return_value = Mock(name="Test GPU", total_memory=8589934592)
+            mock_props.return_value.total_memory = 8 * 1024**3  # 8GB
+            
+            # Create loader after patches are set up
+            loader = ModelLoader(cache_dir=temp_cache_dir)
             
             info = loader.get_device_info()
-            assert info["device"] == "cuda"
+            assert info["device_type"] == "cuda"
             assert "gpu_name" in info
-            assert "gpu_memory" in info
+            assert "gpu_memory_total" in info
 
 
 class TestInferencePipelineIntegration:

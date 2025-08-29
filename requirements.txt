@@ -9,6 +9,9 @@ transformers>=4.53.0  # Fixed: upgraded from 4.38.2 to resolve 11 CVEs
 accelerate==0.28.0
 safetensors>=0.4.3  # Updated: minimum version for transformers compatibility
 
+# Hugging Face integration
+huggingface_hub>=0.20.0  # For model discovery and download
+
 # API and web serving
 fastapi>=0.116.1  # Updated for starlette compatibility
 uvicorn[standard]==0.28.0

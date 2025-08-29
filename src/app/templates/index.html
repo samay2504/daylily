@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Daylily AI Avatar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, #ff6b35 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, #004e92 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, #1565c0 0%, transparent 50%);
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b35, #004e92, #1565c0);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .card h2 {
+            color: #ff6b35;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1565c0;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(21, 101, 192, 0.3);
+            border-radius: 10px;
+            font-size: 15px;
+            background: rgba(26, 26, 46, 0.8);
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+            background: rgba(26, 26, 46, 1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #004e92 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-container {
+            text-align: center;
+        }
+
+        .result-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            border: 2px solid rgba(21, 101, 192, 0.3);
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35, #1565c0);
+            width: 0%;
+            transition: width 0.3s ease;
+            animation: progressGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes progressGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 107, 53, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.8); }
+        }
+
+        .status {
+            margin: 15px 0;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            border-left: 4px solid;
+        }
+
+        .status.info {
+            background: rgba(21, 101, 192, 0.2);
+            color: #64b5f6;
+            border-color: #1565c0;
+        }
+
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+            color: #81c784;
+            border-color: #4caf50;
+        }
+
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #e57373;
+            border-color: #f44336;
+        }
+
+        .streaming-updates {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(21, 101, 192, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #00ff88;
+        }
+
+        .system-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            color: #ff6b35;
+            font-size: 1.2rem;
+        }
+
+        .info-card div {
+            margin: 8px 0;
+            color: #b0b0b0;
+        }
+
+        .info-card strong {
+            color: #1565c0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #ff6b35;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .system-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff6b35, #1565c0);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ff8a65, #42a5f5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 Daylily AI Avatar</h1>
+            <p>Real-time AI avatar generation powered by Stable Diffusion</p>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Generate Avatar</h2>
+                <form id="generateForm">
+                    <div class="form-group">
+                        <label for="prompt">Prompt</label>
+                        <textarea id="prompt" placeholder="A friendly AI avatar, professional appearance, modern digital art style" required>A friendly AI avatar, professional appearance, modern digital art style</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="negative_prompt">Negative Prompt</label>
+                        <textarea id="negative_prompt" placeholder="blurry, low quality, distorted">blurry, low quality, distorted, ugly, bad anatomy</textarea>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="width">Width</label>
+                            <select id="width">
+                                <option value="512" selected>512px</option>
+                                <option value="768">768px</option>
+                                <option value="1024">1024px</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="height">Height</label>
+                            <select id="height">
+                                <option value="512" selected>512px</option>
+                                <option value="768">768px</option>
+                                <option value="1024">1024px</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="steps">Steps</label>
+                            <select id="steps">
+                                <option value="10">10 (Fast)</option>
+                                <option value="16" selected>16 (Balanced)</option>
+                                <option value="20">20 (Quality)</option>
+                                <option value="30">30 (High Quality)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guidance">Guidance Scale</label>
+                            <select id="guidance">
+                                <option value="5.0">5.0 (Creative)</option>
+                                <option value="6.0" selected>6.0 (Balanced)</option>
+                                <option value="7.5">7.5 (Precise)</option>
+                                <option value="10.0">10.0 (Strict)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="streaming" checked> Enable Real-time Streaming
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="generateBtn">🎨 Generate Avatar</button>
+                </form>
+                
+                <div id="progress" class="progress hidden">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                
+                <div id="status" class="status hidden"></div>
+                
+                <div id="streamingUpdates" class="streaming-updates hidden"></div>
+            </div>
+
+            <div class="card">
+                <h2>Generated Avatar</h2>
+                <div class="result-container">
+                    <div id="placeholder" style="padding: 60px; color: #888; border: 2px dashed #ddd; border-radius: 10px;">
+                        🖼️ Your generated avatar will appear here
+                    </div>
+                    <img id="resultImage" class="result-image hidden" alt="Generated Avatar">
+                    <div id="imageInfo" class="hidden" style="margin-top: 15px; font-size: 14px; color: #666;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-info">
+            <div class="info-card">
+                <h3>🖥️ System Status</h3>
+                <div id="systemStatus">Loading...</div>
+            </div>
+            <div class="info-card">
+                <h3>🧠 Model Info</h3>
+                <div id="modelInfo">Loading...</div>
+            </div>
+            <div class="info-card">
+                <h3>⚡ Performance</h3>
+                <div id="performance">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';
+        let ws = null;
+        let isGenerating = false;
+
+        // Load system information
+        async function loadSystemInfo() {
+            try {
+                console.log('Loading system info...');
+                
+                const healthResponse = fetch('/health').then(r => {
+                    if (!r.ok) throw new Error(`Health endpoint failed: ${r.status}`);
+                    return r.json();
+                });
+                
+                const systemResponse = fetch('/system').then(r => {
+                    if (!r.ok) throw new Error(`System endpoint failed: ${r.status}`);
+                    return r.json();
+                });
+                
+                const modelsResponse = fetch('/models').then(r => {
+                    if (!r.ok) throw new Error(`Models endpoint failed: ${r.status}`);
+                    return r.json();
+                });
+
+                const [health, system, models] = await Promise.all([
+                    healthResponse,
+                    systemResponse,
+                    modelsResponse
+                ]);
+
+                console.log('Health data:', health);
+                console.log('System data:', system);
+                console.log('Models data:', models);
+
+                document.getElementById('systemStatus').innerHTML = `
+                    <div>Status: <strong style="color: #00ff88;">✅ ${health.status}</strong></div>
+                    <div>Device: <strong>${health.device_info?.type || 'Unknown'}</strong></div>
+                    <div>GPU: <strong>${system.gpu?.name || health.device_info?.name || 'N/A'}</strong></div>
+                `;
+
+                const loadedModelsCount = models.loaded_models ? Object.keys(models.loaded_models).length : 0;
+                document.getElementById('modelInfo').innerHTML = `
+                    <div>Loaded: <strong>${loadedModelsCount}</strong></div>
+                    <div>Memory: <strong>${health.memory_usage?.toFixed(1) || '0.0'} GB</strong></div>
+                    <div>Model: <strong>stable-diffusion-2-1</strong></div>
+                `;
+
+                const cpuUsage = system.cpu?.usage || 0;
+                const memoryPercent = system.memory ? (system.memory.used / system.memory.total * 100) : 0;
+                const gpuMemoryPercent = health.gpu_memory ? (health.gpu_memory.allocated / health.gpu_memory.total * 100) : 0;
+                
+                document.getElementById('performance').innerHTML = `
+                    <div>CPU: <strong>${cpuUsage.toFixed(1)}%</strong></div>
+                    <div>Memory: <strong>${memoryPercent.toFixed(1)}%</strong></div>
+                    <div>GPU Memory: <strong>${gpuMemoryPercent.toFixed(1)}%</strong></div>
+                `;
+                
+                console.log('System info loaded successfully');
+            } catch (error) {
+                console.error('Failed to load system info:', error);
+                
+                // Show error state
+                document.getElementById('systemStatus').innerHTML = `
+                    <div style="color: #e57373;">❌ Error loading status</div>
+                    <div>Check server connection</div>
+                `;
+                
+                document.getElementById('modelInfo').innerHTML = `
+                    <div style="color: #e57373;">❌ Error loading models</div>
+                `;
+                
+                document.getElementById('performance').innerHTML = `
+                    <div style="color: #e57373;">❌ Error loading performance</div>
+                `;
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.classList.remove('hidden');
+        }
+
+        // Update progress
+        function updateProgress(progress, message = '') {
+            const progressContainer = document.getElementById('progress');
+            const progressBar = document.getElementById('progressBar');
+            
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = `${progress}%`;
+            
+            if (message) {
+                showStatus(message, 'info');
+            }
+        }
+
+        // Connect to WebSocket for streaming
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/generate`;
+            
+            ws = new WebSocket(wsUrl);
+            
+            ws.onmessage = function(event) {
+                console.log('WebSocket message received:', event.data);
+                try {
+                    const message = JSON.parse(event.data);
+                    console.log('Parsed message:', message);
+                    
+                    if (message.type === 'update' && message.data) {
+                        const data = message.data;
+                        const progress = (data.step / data.total_steps) * 100;
+                        updateProgress(progress, `Step ${data.step}/${data.total_steps} (${progress.toFixed(1)}%)`);
+                        
+                        // Add to streaming updates
+                        const updates = document.getElementById('streamingUpdates');
+                        const timestamp = new Date().toLocaleTimeString();
+                        updates.innerHTML += `<div>[${timestamp}] Step ${data.step}/${data.total_steps}: ${progress.toFixed(1)}% complete</div>`;
+                        updates.scrollTop = updates.scrollHeight;
+                        
+                        // Show intermediate image if available
+                        if (data.intermediate_image && data.step > 0) {
+                            const resultImage = document.getElementById('resultImage');
+                            const placeholder = document.getElementById('placeholder');
+                            placeholder.classList.add('hidden');
+                            resultImage.classList.remove('hidden');
+                            resultImage.src = `data:image/png;base64,${data.intermediate_image}`;
+                        }
+                    } else if (message.type === 'result' && message.data) {
+                        console.log('Final result received');
+                        showResult(message.data.images[0], message.data);
+                        finishGeneration();
+                    } else if (message.type === 'error') {
+                        showStatus(`Error: ${message.message || message.data?.message || 'Unknown error'}`, 'error');
+                        finishGeneration();
+                    }
+                } catch (e) {
+                    console.error('Error parsing WebSocket message:', e);
+                    console.error('Raw message:', event.data);
+                }
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+                showStatus('Connection error occurred', 'error');
+            };
+            
+            ws.onclose = function() {
+                console.log('WebSocket connection closed');
+            };
+        }
+
+        // Show generated result
+        function showResult(imageData, metadata) {
+            console.log('Showing result with metadata:', metadata);
+            
+            const placeholder = document.getElementById('placeholder');
+            const resultImage = document.getElementById('resultImage');
+            const imageInfo = document.getElementById('imageInfo');
+            
+            placeholder.classList.add('hidden');
+            resultImage.classList.remove('hidden');
+            imageInfo.classList.remove('hidden');
+            
+            // Handle base64 image data
+            if (imageData.startsWith('data:image')) {
+                resultImage.src = imageData;
+            } else {
+                resultImage.src = `data:image/png;base64,${imageData}`;
+            }
+            
+            imageInfo.innerHTML = `
+                <div><strong>Generation Time:</strong> ${metadata.inference_time?.toFixed(2) || 'N/A'}s</div>
+                <div><strong>Model:</strong> ${metadata.model_id || 'stable-diffusion-2-1'}</div>
+                <div><strong>Device:</strong> ${metadata.device || 'CUDA'}</div>
+                <div><strong>Memory Used:</strong> ${metadata.memory_usage?.toFixed(2) || 'N/A'}GB</div>
+            `;
+            
+            showStatus('🎉 Avatar generated successfully!', 'success');
+        }
+
+        // Finish generation
+        function finishGeneration() {
+            isGenerating = false;
+            document.getElementById('generateBtn').disabled = false;
+            document.getElementById('generateBtn').textContent = '🎨 Generate Avatar';
+            document.getElementById('progress').classList.add('hidden');
+            
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('generateForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (isGenerating) return;
+            
+            isGenerating = true;
+            document.getElementById('generateBtn').disabled = true;
+            document.getElementById('generateBtn').textContent = '⏳ Generating...';
+            document.getElementById('streamingUpdates').innerHTML = '';
+            
+            const formData = {
+                prompt: document.getElementById('prompt').value,
+                negative_prompt: document.getElementById('negative_prompt').value,
+                width: parseInt(document.getElementById('width').value),
+                height: parseInt(document.getElementById('height').value),
+                num_inference_steps: parseInt(document.getElementById('steps').value),
+                guidance_scale: parseFloat(document.getElementById('guidance').value),
+                enable_streaming: document.getElementById('streaming').checked
+            };
+            
+            showStatus('Starting generation...', 'info');
+            
+            if (formData.enable_streaming) {
+                document.getElementById('streamingUpdates').classList.remove('hidden');
+                connectWebSocket();
+                
+                if (ws.readyState === WebSocket.CONNECTING) {
+                    ws.onopen = function() {
+                        ws.send(JSON.stringify(formData));
+                    };
+                } else {
+                    ws.send(JSON.stringify(formData));
+                }
+            } else {
+                try {
+                    const response = await fetch('/generate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    
+                    const result = await response.json();
+                    showResult(result.images[0], result);
+                    finishGeneration();
+                } catch (error) {
+                    showStatus(`Error: ${error.message}`, 'error');
+                    finishGeneration();
+                }
+            }
+        });
+
+        // Load system info on page load
+        loadSystemInfo();
+        
+        // Refresh system info every 30 seconds
+        setInterval(loadSystemInfo, 30000);
+    </script>
+</body>
+</html>

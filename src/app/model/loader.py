@@ -2,11 +2,12 @@
 Model loading and device management for Daylily AI Avatar.
 
 Handles dynamic device selection, model versioning, and 
-deterministic execution.
+deterministic execution with Hugging Face integration.
 """
 
 import logging
 import hashlib
+import time
 from pathlib import Path
 from typing import Dict, Any, Optional, Union
 from dataclasses import dataclass
@@ -15,6 +16,8 @@ from enum import Enum
 import torch
 import torch.backends.cudnn
 from diffusers import StableDiffusionPipeline, DiffusionPipeline
+
+from .hf_manager import HuggingFaceManager, hf_manager
 
 logger = logging.getLogger(__name__)
 
@@ -41,8 +44,23 @@ class ModelConfig:
 
 
 @dataclass
+class ModelInfo:
+    """Enhanced model information with HF integration."""
+    model_id: str
+    local_path: str
+    safetensors_used: bool
+    variant: Optional[str]
+    config: ModelConfig
+    device: str
+    memory_usage: float
+    load_time: float
+    checksum: str
+    is_hf_model: bool = True
+
+
+@dataclass
 class ModelMetadata:
-    """Metadata for loaded models."""
+    """Metadata for loaded models (legacy compatibility)."""
     model_id: str
     version: str
     device: str
@@ -91,7 +109,7 @@ class ModelLoader:
             return device
     
     def _setup_deterministic_execution(self):
-        """Configure PyTorch for deterministic execution."""
+        """Configure PyTorch for deterministic execution with performance optimizations."""
         # Set random seeds
         torch.manual_seed(42)
         if torch.cuda.is_available():
@@ -103,16 +121,28 @@ class ModelLoader:
         except Exception as e:
             logger.warning(f"Could not enable deterministic algorithms: {e}")
         
-        # Configure cuDNN for reproducibility
+        # Configure cuDNN for performance and reproducibility balance
         if torch.cuda.is_available():
             torch.backends.cudnn.deterministic = True
-            torch.backends.cudnn.benchmark = False
-            logger.info("Configured CUDA for deterministic execution")
+            torch.backends.cudnn.benchmark = False  # Set to True for consistent input sizes
+            torch.backends.cuda.matmul.allow_tf32 = True  # Enable TF32 for faster computation
+            torch.backends.cudnn.allow_tf32 = True
+            
+            # Enable memory efficient attention if available
+            try:
+                torch.backends.cuda.enable_flash_sdp(True)
+                torch.backends.cuda.enable_mem_efficient_sdp(True)
+                torch.backends.cuda.enable_math_sdp(False)  # Disable slower math SDP
+                logger.info("Enabled memory efficient attention backends")
+            except:
+                pass
+            
+            logger.info("Configured CUDA for optimized deterministic execution")
     
-    def _compute_model_checksum(self, model_path: Path) -> str:
+    def _compute_model_checksum(self, model_path: Path) -> Optional[str]:
         """Compute checksum for model files."""
         if not model_path.exists():
-            return ""
+            return None
         
         hasher = hashlib.sha256()
         if model_path.is_file():
@@ -127,11 +157,181 @@ class ModelLoader:
                         for chunk in iter(lambda: f.read(4096), b""):
                             hasher.update(chunk)
         
-        return hasher.hexdigest()[:16]
+        return hasher.hexdigest()
+    
+    def load_model(
+        self, 
+        model_id: Optional[str] = None, 
+        model_path: Optional[str] = None,
+        device: Optional[str] = None,
+        config: Optional[ModelConfig] = None
+    ) -> ModelInfo:
+        """
+        Load a model from Hugging Face or local path with safetensors preference.
+        
+        Args:
+            model_id: Hugging Face model identifier
+            model_path: Local path to model (overrides model_id)
+            device: Target device (overrides auto-detection)
+            config: Model configuration
+            
+        Returns:
+            ModelInfo object with loaded model details
+        """
+        start_time = time.time()
+        
+        # Use provided config or create default
+        if config is None:
+            config = ModelConfig(
+                model_id=model_id or "runwayml/stable-diffusion-v1-5",
+                torch_dtype=torch.float32 if device == "cpu" else torch.float16,
+                use_safetensors=True
+            )
+        
+        # Determine target device
+        target_device = device or str(self.device)
+        
+        # Build model key for caching
+        model_key = f"{config.model_id}_{config.variant or 'default'}_{target_device}"
+        
+        if model_key in self.loaded_models:
+            logger.info(f"Using cached model: {model_key}")
+            return self.loaded_models[model_key]
+        
+        logger.info("Loading model", extra={
+            "model_id": config.model_id,
+            "model_path": model_path,
+            "device": target_device,
+            "use_safetensors": config.use_safetensors
+        })
+        
+        # Download model if needed
+        local_path = model_path
+        safetensors_used = config.use_safetensors
+        
+        if not local_path and model_id:
+            try:
+                # Validate model compatibility first
+                compatibility = hf_manager.validate_model_compatibility(model_id)
+                if not compatibility["compatible"]:
+                    logger.warning("Model may not be compatible", extra={
+                        "model_id": model_id,
+                        "warnings": compatibility["warnings"]
+                    })
+                
+                # Download the model
+                local_path = hf_manager.download_model(
+                    model_id=model_id,
+                    cache_dir=str(self.cache_dir),
+                    use_safetensors=config.use_safetensors
+                )
+                
+            except Exception as e:
+                logger.error(f"Failed to download model {model_id}: {e}")
+                raise
+        
+        # Load the pipeline with fallback logic
+        pipeline = self._load_pipeline_with_fallback(
+            config, local_path, target_device
+        )
+        
+        # Apply optimizations
+        pipeline = self._apply_optimizations(pipeline, config, target_device)
+        
+        # Calculate memory usage
+        memory_usage = self._calculate_memory_usage(target_device)
+        
+        # Calculate checksum
+        checksum = self._compute_model_checksum(Path(local_path)) if local_path else ""
+        
+        # Create model info
+        model_info = ModelInfo(
+            model_id=config.model_id,
+            local_path=local_path or "",
+            safetensors_used=safetensors_used,
+            variant=config.variant,
+            config=config,
+            device=target_device,
+            memory_usage=memory_usage,
+            load_time=time.time() - start_time,
+            checksum=checksum,
+            is_hf_model=bool(model_id)
+        )
+        
+        # Cache the loaded model
+        self.loaded_models[model_key] = model_info
+        
+        logger.info("Model loaded successfully", extra={
+            "model_id": config.model_id,
+            "load_time": f"{model_info.load_time:.2f}s",
+            "memory": f"{memory_usage:.2f}GB",
+            "safetensors_used": safetensors_used,
+            "device": target_device
+        })
+        
+        return model_info
+    
+    def _load_pipeline_with_fallback(
+        self, 
+        config: ModelConfig, 
+        local_path: str, 
+        target_device: str
+    ) -> DiffusionPipeline:
+        """Load pipeline with safetensors fallback logic."""
+        load_kwargs = {
+            "torch_dtype": config.torch_dtype,
+            "cache_dir": str(self.cache_dir),
+        }
+        
+        if config.variant:
+            load_kwargs["variant"] = config.variant
+        
+        # Try with safetensors first
+        if config.use_safetensors:
+            try:
+                load_kwargs["use_safetensors"] = True
+                logger.info("Attempting to load with safetensors=True")
+                
+                if "stable-diffusion" in config.model_id.lower():
+                    pipeline = StableDiffusionPipeline.from_pretrained(
+                        local_path or config.model_id, **load_kwargs
+                    )
+                else:
+                    pipeline = DiffusionPipeline.from_pretrained(
+                        local_path or config.model_id, **load_kwargs
+                    )
+                
+                logger.info("Successfully loaded with safetensors")
+                return pipeline
+                
+            except Exception as e:
+                logger.warning(f"Safetensors loading failed, falling back to regular weights: {e}")
+                config.use_safetensors = False
+        
+        # Fallback to regular weights
+        try:
+            load_kwargs["use_safetensors"] = False
+            logger.info("Loading with safetensors=False (fallback)")
+            
+            if "stable-diffusion" in config.model_id.lower():
+                pipeline = StableDiffusionPipeline.from_pretrained(
+                    local_path or config.model_id, **load_kwargs
+                )
+            else:
+                pipeline = DiffusionPipeline.from_pretrained(
+                    local_path or config.model_id, **load_kwargs
+                )
+            
+            logger.info("Successfully loaded with regular weights")
+            return pipeline
+            
+        except Exception as e:
+            logger.error(f"Failed to load pipeline: {e}")
+            raise
     
     def load_diffusion_model(self, config: ModelConfig) -> DiffusionPipeline:
         """
-        Load a diffusion model with optimization for the target device.
+        Legacy method for backward compatibility.
         
         Args:
             config: Model configuration
@@ -139,87 +339,93 @@ class ModelLoader:
         Returns:
             Loaded diffusion pipeline
         """
-        import time
-        start_time = time.time()
+        logger.warning("load_diffusion_model is deprecated, use load_model instead")
+        model_info = self.load_model(config=config)
         
-        model_key = f"{config.model_id}_{config.variant or 'default'}"
+        # Return the pipeline from the cached model
+        # This is a simplified approach for backward compatibility
+        return self._get_pipeline_from_model_info(model_info)
+    
+    def _get_pipeline_from_model_info(self, model_info: ModelInfo) -> DiffusionPipeline:
+        """Extract pipeline from model info (temporary implementation for compatibility)."""
+        # For now, reload the pipeline using the config
+        # In a full implementation, we'd store the pipeline in model_info
+        return self._load_pipeline_with_fallback(
+            model_info.config, 
+            model_info.local_path, 
+            model_info.device
+        )
+    
+    def _apply_optimizations(
+        self, 
+        pipeline: DiffusionPipeline, 
+        config: ModelConfig, 
+        target_device: str
+    ) -> DiffusionPipeline:
+        """Apply device-specific optimizations to the pipeline."""
+        # Move to device with optimized settings
+        device_type = DeviceType(target_device) if target_device in ["cuda", "mps", "cpu"] else DeviceType.CUDA
         
-        if model_key in self.loaded_models:
-            logger.info(f"Using cached model: {model_key}")
-            return self.loaded_models[model_key]
-        
-        logger.info(f"Loading diffusion model: {config.model_id}")
-        
-        # Prepare loading arguments
-        load_kwargs = {
-            "torch_dtype": config.torch_dtype,
-            "use_safetensors": config.use_safetensors,
-            "cache_dir": str(self.cache_dir),
-        }
-        
-        if config.variant:
-            load_kwargs["variant"] = config.variant
-        
-        # Load model
-        try:
-            if "stable-diffusion" in config.model_id.lower():
-                pipeline = StableDiffusionPipeline.from_pretrained(
-                    config.model_id, **load_kwargs
-                )
-            else:
-                pipeline = DiffusionPipeline.from_pretrained(
-                    config.model_id, **load_kwargs
-                )
-        except Exception as e:
-            logger.error(f"Failed to load model {config.model_id}: {e}")
-            raise
-        
-        # Move to device
-        device_type = config.device_type or DeviceType(self.device.type)
         if device_type == DeviceType.CUDA and torch.cuda.is_available():
-            pipeline = pipeline.to(self.device)
+            pipeline = pipeline.to(target_device)
+            
+            # Enable CUDA-specific optimizations (skip torch.compile for now)
+            if hasattr(pipeline, 'unet'):
+                logger.info("Skipping torch.compile optimization (Triton not available)")
+                    
         elif device_type == DeviceType.MPS and hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
             pipeline = pipeline.to("mps")
         else:
             pipeline = pipeline.to("cpu")
         
-        # Apply optimizations
+        # Apply optimizations with performance focus
         if config.enable_attention_slicing:
-            pipeline.enable_attention_slicing()
+            # Use auto slicing for optimal memory/speed balance
+            pipeline.enable_attention_slicing("auto")
+            logger.info("Enabled automatic attention slicing")
             
-        if config.enable_xformers and self.device.type == "cuda":
+        if config.enable_xformers and target_device == "cuda":
             try:
                 pipeline.enable_xformers_memory_efficient_attention()
                 logger.info("Enabled xFormers memory efficient attention")
             except Exception as e:
                 logger.warning(f"Could not enable xFormers: {e}")
         
-        if config.enable_cpu_offload and self.device.type == "cuda":
-            pipeline.enable_sequential_cpu_offload()
-            logger.info("Enabled sequential CPU offload")
+        # Smart memory management based on available VRAM
+        if target_device == "cuda" and torch.cuda.is_available():
+            total_vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
+            if total_vram <= 8.0:  # For GPUs with 8GB or less VRAM
+                if config.enable_cpu_offload:
+                    # Use model CPU offload for better memory efficiency
+                    pipeline.enable_model_cpu_offload()
+                    logger.info("Enabled model CPU offload for memory optimization")
+                else:
+                    # Use VAE slicing to reduce memory usage
+                    if hasattr(pipeline, 'enable_vae_slicing'):
+                        pipeline.enable_vae_slicing()
+                        logger.info("Enabled VAE slicing for memory optimization")
+            else:
+                # For higher VRAM GPUs, prioritize speed
+                logger.info("High VRAM detected, optimizing for speed over memory")
         
-        # Cache the model
-        self.loaded_models[model_key] = pipeline
+        # Enable memory efficient attention backends if not using xformers
+        if not config.enable_xformers and hasattr(pipeline, 'unet'):
+            try:
+                # Enable memory efficient attention for UNet
+                if hasattr(pipeline.unet, 'set_attn_processor'):
+                    from diffusers.models.attention_processor import AttnProcessor2_0
+                    pipeline.unet.set_attn_processor(AttnProcessor2_0())
+                    logger.info("Enabled memory efficient attention processor")
+            except Exception as e:
+                logger.warning(f"Could not set attention processor: {e}")
         
-        # Record metadata
-        load_time = time.time() - start_time
-        memory_usage = 0.0
-        if torch.cuda.is_available():
-            memory_usage = torch.cuda.memory_allocated() / 1024**3
-        
-        checksum = self._compute_model_checksum(self.cache_dir / config.model_id)
-        
-        self.model_metadata[model_key] = ModelMetadata(
-            model_id=config.model_id,
-            version=config.variant or "default",
-            device=str(pipeline.device),
-            memory_usage=memory_usage,
-            load_time=load_time,
-            checksum=checksum
-        )
-        
-        logger.info(f"Model loaded successfully in {load_time:.2f}s, memory: {memory_usage:.2f}GB")
         return pipeline
+    
+    def _calculate_memory_usage(self, device: str) -> float:
+        """Calculate current memory usage in GB."""
+        if device == "cuda" and torch.cuda.is_available():
+            return torch.cuda.memory_allocated() / 1024**3
+        return 0.0
     
     def get_model_info(self, model_key: str) -> Optional[ModelMetadata]:
         """Get metadata for a loaded model."""
@@ -277,9 +483,9 @@ DEFAULT_CONFIGS = {
     ),
     "stable-diffusion-2-1": ModelConfig(
         model_id="stabilityai/stable-diffusion-2-1",
-        torch_dtype=torch.float16,
+        torch_dtype=torch.float32,  # Use float32 for better stability
         enable_attention_slicing=True,
-        enable_xformers=True,
+        enable_xformers=False,  # Disable xformers to avoid issues
     ),
     "tiny-stable-diffusion": ModelConfig(
         model_id="segmind/tiny-sd",

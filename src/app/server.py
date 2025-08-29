@@ -18,27 +18,30 @@ from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, BackgroundTasks
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, BackgroundTasks, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import StreamingResponse, JSONResponse, Response
+from fastapi.responses import StreamingResponse, JSONResponse, Response, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 import uvicorn
 from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
 
 from .model.loader import ModelLoader, ModelConfig, get_default_config
 from .model.runner import InferencePipeline, InferenceConfig, StreamingUpdate
+from .model.hf_manager import hf_manager
 from .utils import setup_logging, get_system_info, monitor_gpu_memory, PerformanceProfiler
 
 # Configure logging
 logger = setup_logging(level=os.getenv("LOG_LEVEL", "INFO"))
 
-# Prometheus metrics
-REQUEST_COUNT = Counter("daylily_requests_total", "Total requests", ["method", "endpoint", "status"])
-REQUEST_DURATION = Histogram("daylily_request_duration_seconds", "Request duration")
-INFERENCE_DURATION = Histogram("daylily_inference_duration_seconds", "Inference duration")
-ACTIVE_CONNECTIONS = Gauge("daylily_active_connections", "Active WebSocket connections")
-GPU_MEMORY_USAGE = Gauge("daylily_gpu_memory_usage_bytes", "GPU memory usage")
+# Disable Prometheus metrics for now to avoid conflicts
+REQUEST_COUNT = None
+REQUEST_DURATION = None
+INFERENCE_DURATION = None
+ACTIVE_CONNECTIONS = None
+GPU_MEMORY_USAGE = None
 
 # Global state
 model_loader: Optional[ModelLoader] = None
@@ -50,6 +53,8 @@ performance_profiler = PerformanceProfiler()
 # Pydantic models for API
 class GenerateRequest(BaseModel):
     """Request model for image generation."""
+    model_config = {"protected_namespaces": ()}  # Allow model_ fields
+    
     prompt: str = Field(..., description="Text prompt for generation")
     negative_prompt: Optional[str] = Field(None, description="Negative prompt")
     width: int = Field(512, ge=64, le=2048, description="Image width")
@@ -58,9 +63,46 @@ class GenerateRequest(BaseModel):
     guidance_scale: float = Field(7.5, ge=1.0, le=20.0, description="Guidance scale")
     seed: Optional[int] = Field(None, description="Random seed")
     batch_size: int = Field(1, ge=1, le=4, description="Batch size")
-    output_format: str = Field("base64", regex="^(PIL|numpy|base64)$", description="Output format")
+    output_format: str = Field("base64", pattern="^(PIL|numpy|base64)$", description="Output format")
     enable_streaming: bool = Field(False, description="Enable streaming updates")
     model_id: Optional[str] = Field(None, description="Model ID to use")
+
+
+class ModelSelectRequest(BaseModel):
+    """Request model for model selection."""
+    model_config = {"protected_namespaces": ()}
+    
+    model_id: str = Field(..., description="Hugging Face model ID")
+    revision: Optional[str] = Field(None, description="Model revision/branch")
+    use_safetensors: bool = Field(True, description="Prefer safetensors format")
+
+
+class ModelMetadataResponse(BaseModel):
+    """Response model for model metadata."""
+    model_config = {"protected_namespaces": ()}
+    
+    model_id: str
+    tags: List[str]
+    downloads: int
+    likes: int
+    pipeline_tag: Optional[str]
+    library_name: Optional[str]
+    has_safetensors: bool
+    safetensors_files: List[str]
+    model_files: List[str]
+    lora_files: List[str]
+    controlnet_files: List[str]
+    private: bool
+    gated: bool
+    compatibility: Dict[str, Any]
+
+
+class ModelSearchResponse(BaseModel):
+    """Response model for model search."""
+    models: List[Dict[str, Any]]
+    total_count: int
+    page: int
+    limit: int
 
 
 class GenerateResponse(BaseModel):
@@ -104,10 +146,10 @@ async def lifespan(app: FastAPI):
         inference_pipeline = InferencePipeline(model_loader)
         
         # Load default model if specified
-        default_model = os.getenv("DEFAULT_MODEL", "segmind/tiny-sd")
+        default_model = os.getenv("DEFAULT_MODEL", "stabilityai/stable-diffusion-2-1")
         if default_model:
             logger.info(f"Loading default model: {default_model}")
-            config = get_default_config("tiny-stable-diffusion")
+            config = get_default_config("stable-diffusion-2-1")
             config.model_id = default_model
             inference_pipeline.load_model(config)
         
@@ -135,6 +177,16 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# Setup static files and templates
+static_dir = Path(__file__).parent / "static"
+templates_dir = Path(__file__).parent / "templates"
+
+static_dir.mkdir(exist_ok=True)
+templates_dir.mkdir(exist_ok=True)
+
+app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+templates = Jinja2Templates(directory=str(templates_dir))
+
 # Add middleware
 app.add_middleware(
     CORSMiddleware,
@@ -156,14 +208,23 @@ async def metrics_middleware(request, call_next):
     
     # Record metrics
     duration = time.time() - start_time
-    REQUEST_COUNT.labels(
-        method=request.method,
-        endpoint=request.url.path,
-        status=response.status_code
-    ).inc()
-    REQUEST_DURATION.observe(duration)
+    if REQUEST_COUNT:
+        REQUEST_COUNT.labels(
+            method=request.method,
+            endpoint=request.url.path,
+            status=response.status_code
+        ).inc()
+    if REQUEST_DURATION:
+        REQUEST_DURATION.observe(duration)
     
     return response
+
+
+# Root endpoint - serve the web interface
+@app.get("/", response_class=HTMLResponse)
+async def read_root():
+    with open(templates_dir / "index.html", "r", encoding="utf-8") as f:
+        return HTMLResponse(content=f.read())
 
 
 # Health check endpoint
@@ -171,12 +232,19 @@ async def metrics_middleware(request, call_next):
 async def health_check():
     """Get server health status."""
     try:
+        # Check if core components are available
+        if not model_loader or not inference_pipeline:
+            raise HTTPException(
+                status_code=503, 
+                detail={"status": "unhealthy", "message": "Core components not initialized"}
+            )
+            
         device_info = model_loader.get_device_info() if model_loader else {}
         gpu_memory = monitor_gpu_memory()
         loaded_models = model_loader.list_loaded_models() if model_loader else {}
         
         # Update GPU memory metric
-        if gpu_memory.get("available"):
+        if gpu_memory.get("available") and GPU_MEMORY_USAGE:
             GPU_MEMORY_USAGE.set(gpu_memory["allocated"] * 1024**3)
         
         return HealthResponse(
@@ -186,6 +254,8 @@ async def health_check():
             gpu_memory=gpu_memory,
             loaded_models={k: {"model_id": v.model_id, "device": v.device} for k, v in loaded_models.items()}
         )
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Health check failed: {e}")
         raise HTTPException(status_code=500, detail="Health check failed")
@@ -262,7 +332,8 @@ async def generate_image(request: GenerateRequest, background_tasks: BackgroundT
             
             # Record metrics
             inference_time = time.time() - start_time
-            INFERENCE_DURATION.observe(inference_time)
+            if INFERENCE_DURATION:
+                INFERENCE_DURATION.observe(inference_time)
             
             logger.info(f"Completed generation request {request_id}",
                        inference_time=inference_time,
@@ -301,7 +372,8 @@ async def websocket_generate(websocket: WebSocket):
     
     connection_id = f"conn_{int(time.time())}_{id(websocket)}"
     active_connections[connection_id] = websocket
-    ACTIVE_CONNECTIONS.inc()
+    if ACTIVE_CONNECTIONS:
+        ACTIVE_CONNECTIONS.inc()
     
     logger.info(f"WebSocket connection established: {connection_id}")
     
@@ -344,7 +416,7 @@ async def websocket_generate(websocket: WebSocket):
                         },
                         request_id=request_id
                     )
-                    await websocket.send_json(message.dict())
+                    await websocket.send_json(message.model_dump())
                 
                 # Send final result (this would need to be captured from the streaming generator)
                 # For now, generate final result separately
@@ -363,7 +435,7 @@ async def websocket_generate(websocket: WebSocket):
                     },
                     request_id=request_id
                 )
-                await websocket.send_json(final_message.dict())
+                await websocket.send_json(final_message.model_dump())
                 
                 logger.info(f"Completed WebSocket generation {request_id}")
                 
@@ -374,7 +446,7 @@ async def websocket_generate(websocket: WebSocket):
                     data={"message": str(e)},
                     request_id=request_id
                 )
-                await websocket.send_json(error_message.dict())
+                await websocket.send_json(error_message.model_dump())
                 
     except WebSocketDisconnect:
         logger.info(f"WebSocket disconnected: {connection_id}")
@@ -383,7 +455,131 @@ async def websocket_generate(websocket: WebSocket):
     finally:
         if connection_id in active_connections:
             del active_connections[connection_id]
-        ACTIVE_CONNECTIONS.dec()
+        if ACTIVE_CONNECTIONS:
+            ACTIVE_CONNECTIONS.dec()
+
+
+# Hugging Face Model Discovery endpoints
+@app.get("/models/search", response_model=ModelSearchResponse)
+async def search_models(
+    q: Optional[str] = Query(None, description="Search query for model names"),
+    limit: int = Query(50, ge=1, le=100, description="Number of models to return"),
+    page: int = Query(1, ge=1, description="Page number for pagination")
+):
+    """Search for Hugging Face text-to-image models."""
+    try:
+        # Calculate offset for pagination
+        offset = (page - 1) * limit
+        
+        # Get models from HF
+        models = hf_manager.list_models(
+            query=q,
+            limit=limit + offset  # Get more to handle offset
+        )
+        
+        # Apply pagination
+        paginated_models = models[offset:offset + limit]
+        
+        return ModelSearchResponse(
+            models=paginated_models,
+            total_count=len(models),
+            page=page,
+            limit=limit
+        )
+        
+    except Exception as e:
+        logger.error(f"Failed to search models: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to search models: {str(e)}")
+
+
+@app.get("/models/hf/{model_id:path}", response_model=ModelMetadataResponse)
+async def get_model_metadata(model_id: str):
+    """Get detailed metadata for a specific Hugging Face model."""
+    try:
+        # Get model metadata
+        metadata = hf_manager.get_model_metadata(model_id)
+        
+        # Get compatibility info
+        compatibility = hf_manager.validate_model_compatibility(model_id)
+        
+        return ModelMetadataResponse(
+            model_id=metadata.model_id,
+            tags=metadata.tags,
+            downloads=metadata.downloads,
+            likes=metadata.likes,
+            pipeline_tag=metadata.pipeline_tag,
+            library_name=metadata.library_name,
+            has_safetensors=metadata.has_safetensors,
+            safetensors_files=metadata.safetensors_files,
+            model_files=metadata.model_files,
+            lora_files=metadata.lora_files,
+            controlnet_files=metadata.controlnet_files,
+            private=metadata.private,
+            gated=metadata.gated,
+            compatibility=compatibility
+        )
+        
+    except ValueError as e:
+        # Model not found or access denied
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"Failed to get model metadata for {model_id}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get model metadata: {str(e)}")
+
+
+@app.post("/models/select")
+async def select_model(request: ModelSelectRequest):
+    """Download and select a Hugging Face model for use."""
+    try:
+        # Validate model compatibility first
+        compatibility = hf_manager.validate_model_compatibility(request.model_id)
+        if not compatibility["compatible"]:
+            logger.warning(f"Model {request.model_id} may not be compatible: {compatibility['warnings']}")
+        
+        # Download the model
+        local_path = hf_manager.download_model(
+            model_id=request.model_id,
+            use_safetensors=request.use_safetensors,
+            revision=request.revision
+        )
+        
+        # Create config and load model
+        if model_loader and inference_pipeline:
+            config = ModelConfig(
+                model_id=request.model_id,
+                use_safetensors=request.use_safetensors
+            )
+            
+            # Load the model in the inference pipeline
+            model_info = model_loader.load_model(
+                model_id=request.model_id,
+                config=config
+            )
+            
+            return {
+                "status": "success",
+                "model_id": request.model_id,
+                "local_path": local_path,
+                "safetensors_used": model_info.safetensors_used,
+                "load_time": model_info.load_time,
+                "memory_usage": model_info.memory_usage,
+                "compatibility": compatibility
+            }
+        else:
+            # Just download without loading if components not available
+            return {
+                "status": "downloaded",
+                "model_id": request.model_id,
+                "local_path": local_path,
+                "message": "Model downloaded but not loaded (loader not initialized)"
+            }
+            
+    except ValueError as e:
+        # Model not found or access denied
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"Failed to select model {request.model_id}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to select model: {str(e)}")
 
 
 # Model management endpoints
@@ -422,12 +618,17 @@ async def unload_model(model_key: str):
 
 @app.get("/models")
 async def list_models():
-    """List loaded models."""
+    """List currently loaded models (legacy endpoint)."""
     if not model_loader:
         raise HTTPException(status_code=503, detail="Model loader not initialized")
     
     try:
-        return model_loader.list_loaded_models()
+        loaded_models = model_loader.list_loaded_models()
+        return {
+            "loaded_models": loaded_models,
+            "status": "success",
+            "total_loaded": len(loaded_models)
+        }
     except Exception as e:
         logger.error(f"Failed to list models: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to list models: {str(e)}")
