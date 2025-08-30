@@ -701,16 +701,27 @@ async def unload_model(model_key: str):
 
 @app.get("/models")
 async def list_models():
-    """List currently loaded models (legacy endpoint)."""
+    """List currently loaded models."""
     if not model_loader:
         raise HTTPException(status_code=503, detail="Model loader not initialized")
 
     try:
-        # Return simple hardcoded response to avoid circular reference issues
+        loaded_models = model_loader.list_loaded_models() if model_loader else {}
+        gpu_memory = monitor_gpu_memory()
+        
         return {
-            "loaded_models": {},
+            "loaded_models": {
+                k: {
+                    "model_id": v.model_id,
+                    "device": v.device,
+                    "version": v.version,
+                    "memory_usage": getattr(v, 'memory_usage', 0.0)
+                }
+                for k, v in loaded_models.items()
+            },
             "status": "success", 
-            "total_loaded": 0,
+            "total_loaded": len(loaded_models),
+            "gpu_memory": gpu_memory,
         }
     except Exception as e:
         logger.error(f"Failed to list models: {e}")

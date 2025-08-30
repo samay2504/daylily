@@ -218,6 +218,8 @@ class InferencePipeline:
         if self.current_pipeline is None:
             raise RuntimeError("No model loaded. Call load_model() first.")
 
+        start_time = time.time()  # Track timing for streaming generation
+
         # start_time = time.time()  # TODO: Use for timing metrics
 
         # Prepare inputs
@@ -356,6 +358,7 @@ class InferencePipeline:
             images=formatted_images,
             prompt=config.prompt,
             seed=config.seed or 0,
+            inference_time=time.time() - start_time,  # Calculate total inference time
             steps_completed=config.num_inference_steps,
             metadata=metadata,
         )
