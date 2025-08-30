@@ -255,8 +255,43 @@ async def metrics_middleware(request, call_next):
 # Root endpoint - serve the web interface
 @app.get("/", response_class=HTMLResponse)
 async def read_root():
-    with open(templates_dir / "index.html", "r", encoding="utf-8") as f:
-        return HTMLResponse(content=f.read())
+    try:
+        with open(templates_dir / "index.html", "r", encoding="utf-8") as f:
+            return HTMLResponse(content=f.read())
+    except FileNotFoundError:
+        return HTMLResponse(content="""
+        <html>
+        <head><title>🌸 Daylily AI Avatar</title></head>
+        <body>
+        <h1>🌸 Daylily AI Avatar Server</h1>
+        <p>Server is running, but index.html template not found.</p>
+        <p>Available endpoints:</p>
+        <ul>
+        <li><a href="/health">/health</a> - Health check</li>
+        <li><a href="/system">/system</a> - System info</li>
+        <li><a href="/models">/models</a> - Model status</li>
+        <li><a href="/docs">/docs</a> - API documentation</li>
+        </ul>
+        </body>
+        </html>
+        """)
+    except Exception as e:
+        return HTMLResponse(content=f"""
+        <html>
+        <head><title>🌸 Daylily AI Avatar - Error</title></head>
+        <body>
+        <h1>🌸 Daylily AI Avatar Server</h1>
+        <p>Error loading template: {str(e)}</p>
+        <p>Available endpoints:</p>
+        <ul>
+        <li><a href="/health">/health</a> - Health check</li>
+        <li><a href="/system">/system</a> - System info</li>
+        <li><a href="/models">/models</a> - Model status</li>
+        <li><a href="/docs">/docs</a> - API documentation</li>
+        </ul>
+        </body>
+        </html>
+        """)
 
 
 # Health check endpoint
