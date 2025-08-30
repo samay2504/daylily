@@ -91,7 +91,7 @@ class TestModelLoaderHF:
         mock_pipeline = Mock()
         mock_pipeline.device = torch.device("cuda")
 
-        mock_sd.from_pretrained.side_effect = [
+        mock_dp.from_pretrained.side_effect = [
             Exception("Safetensors loading failed"),  # First call fails
             mock_pipeline,  # Second call succeeds
         ]
@@ -103,14 +103,14 @@ class TestModelLoaderHF:
 
         # Assertions
         assert model_info.safetensors_used == False  # Should be False after fallback
-        assert mock_sd.from_pretrained.call_count == 2  # Called twice (fallback)
+        assert mock_dp.from_pretrained.call_count == 2  # Called twice (fallback)
 
         # First call should have use_safetensors=True
-        first_call_kwargs = mock_sd.from_pretrained.call_args_list[0][1]
+        first_call_kwargs = mock_dp.from_pretrained.call_args_list[0][1]
         assert first_call_kwargs["use_safetensors"] == True
 
         # Second call should have use_safetensors=False
-        second_call_kwargs = mock_sd.from_pretrained.call_args_list[1][1]
+        second_call_kwargs = mock_dp.from_pretrained.call_args_list[1][1]
         assert second_call_kwargs["use_safetensors"] == False
 
     def test_load_model_incompatible_warning(

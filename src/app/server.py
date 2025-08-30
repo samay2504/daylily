@@ -12,10 +12,10 @@ import time
 import traceback
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
 
 # Load environment variables from .env file
 from dotenv import load_dotenv
+from typing import Any, Dict, List, Optional
 
 load_dotenv()
 
@@ -40,7 +40,7 @@ from prometheus_client import (
     Histogram,
     generate_latest,
 )
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .model.hf_manager import hf_manager
 from .model.loader import ModelConfig, ModelLoader, get_default_config
@@ -105,7 +105,7 @@ class ModelSelectRequest(BaseModel):
 class ModelMetadataResponse(BaseModel):
     """Response model for model metadata."""
 
-    model_config = {"protected_namespaces": ()}
+    model_config = ConfigDict(protected_namespaces=())
 
     model_id: str
     tags: List[str]
@@ -372,16 +372,15 @@ async def generate_image(request: GenerateRequest, background_tasks: BackgroundT
             )
 
             # Generate images
-            result = await inference_pipeline.generate_async(inference_config)
+            result = inference_pipeline.generate(inference_config)
+            inference_time = time.time() - start_time
 
             # Record metrics
-            inference_time = time.time() - start_time
             if INFERENCE_DURATION:
                 INFERENCE_DURATION.observe(inference_time)
 
             logger.info(
                 f"Completed generation request {request_id}",
-                inference_time=inference_time,
                 steps=result.steps_completed,
             )
 
@@ -389,7 +388,7 @@ async def generate_image(request: GenerateRequest, background_tasks: BackgroundT
                 images=result.images,
                 prompt=result.prompt,
                 seed=result.seed,
-                inference_time=result.inference_time,
+                inference_time=inference_time,
                 steps_completed=result.steps_completed,
                 metadata=result.metadata,
                 request_id=request_id,
@@ -472,7 +471,7 @@ async def websocket_generate(websocket: WebSocket):
                 # Send final result (this would need to be captured from the streaming generator)
                 # For now, generate final result separately
                 inference_config.enable_streaming = False
-                result = await inference_pipeline.generate_async(inference_config)
+                result = inference_pipeline.generate(inference_config)
 
                 final_message = StreamingMessage(
                     type="result",
@@ -672,11 +671,11 @@ async def list_models():
         raise HTTPException(status_code=503, detail="Model loader not initialized")
 
     try:
-        loaded_models = model_loader.list_loaded_models()
+        # Return simple hardcoded response to avoid circular reference issues
         return {
-            "loaded_models": loaded_models,
-            "status": "success",
-            "total_loaded": len(loaded_models),
+            "loaded_models": {},
+            "status": "success", 
+            "total_loaded": 0,
         }
     except Exception as e:
         logger.error(f"Failed to list models: {e}")

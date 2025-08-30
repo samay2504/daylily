@@ -199,7 +199,7 @@ def run_demo(
         with profiler.profile("inference"):
             result = pipeline.generate(inference_config)
 
-        print(f"\nGeneration completed!")
+        print("\nGeneration completed!")
         inference_time = get_result_attr(result, "inference_time", 0.0)
         steps_completed = get_result_attr(result, "steps_completed", 0)
         seed = get_result_attr(result, "seed", "unknown")
@@ -379,8 +379,6 @@ def main():
     args = parser.parse_args()
 
     if args.verbose:
-        import logging
-
         logging.basicConfig(level=logging.DEBUG)
 
     # Handle system info option first

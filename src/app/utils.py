@@ -324,16 +324,20 @@ def monitor_gpu_memory() -> Dict[str, float]:
     if not torch.cuda.is_available():
         return {"available": False}
 
-    device = torch.cuda.current_device()
-
-    return {
-        "available": True,
-        "device": device,
-        "allocated": torch.cuda.memory_allocated(device) / 1024**3,
-        "cached": torch.cuda.memory_reserved(device) / 1024**3,
-        "max_allocated": torch.cuda.max_memory_allocated(device) / 1024**3,
-        "total": torch.cuda.get_device_properties(device).total_memory / 1024**3,
-    }
+    try:
+        device = torch.cuda.current_device()
+        
+        return {
+            "available": True,
+            "device": device,
+            "allocated": torch.cuda.memory_allocated(device) / 1024**3,
+            "cached": torch.cuda.memory_reserved(device) / 1024**3,
+            "max_allocated": torch.cuda.max_memory_allocated(device) / 1024**3,
+            "total": torch.cuda.get_device_properties(device).total_memory / 1024**3,
+        }
+    except (AssertionError, RuntimeError) as e:
+        # Handle cases where CUDA is available but device properties can't be accessed
+        return {"available": False, "error": str(e)}
 
 
 def clear_gpu_cache():

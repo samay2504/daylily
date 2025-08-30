@@ -139,12 +139,14 @@ class TestInferencePipeline:
         with pytest.raises(RuntimeError, match="No model loaded"):
             pipeline.generate(config)
 
+    @patch("src.app.model.runner.np.array")
     @patch("src.app.model.runner.torch.autocast")
     @patch("src.app.model.runner.torch.inference_mode")
     def test_generate_success(
         self,
         mock_inference_mode,
         mock_autocast,
+        mock_np_array,
         mock_model_loader,
         mock_pipeline,
         sample_config,
@@ -154,8 +156,12 @@ class TestInferencePipeline:
 
         # Setup mocks
         mock_result = Mock()
-        mock_result.images = [Mock(spec=Image.Image)]
+        mock_image = Mock(spec=Image.Image)
+        mock_result.images = [mock_image]
         mock_pipeline.return_value = mock_result
+        
+        # Mock numpy array conversion
+        mock_np_array.return_value = np.zeros((512, 512, 3), dtype=np.uint8)
 
         pipeline = InferencePipeline(mock_model_loader)
         pipeline.current_pipeline = mock_pipeline
@@ -167,7 +173,6 @@ class TestInferencePipeline:
         mock_inference_mode.return_value.__exit__ = Mock()
 
         result = pipeline.generate(sample_config)
-
         assert result is not None
         assert result.prompt == sample_config.prompt
         assert result.seed == sample_config.seed

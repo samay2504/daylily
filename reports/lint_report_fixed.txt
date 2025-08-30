@@ -1,0 +1,116 @@
+[1mscripts/apply_patch.py[m[36m:[m273[36m:[m17[36m:[m [1m[31mF841[m local variable 'result' is assigned to but never used
+[1mscripts/apply_patch.py[m[36m:[m303[36m:[m13[36m:[m [1m[31mE722[m do not use bare 'except'
+[1mscripts/apply_patch.py[m[36m:[m317[36m:[m17[36m:[m [1m[31mE722[m do not use bare 'except'
+[1mscripts/apply_patch.py[m[36m:[m359[36m:[m89[36m:[m [1m[31mE501[m line too long (103 > 88 characters)
+[1mscripts/apply_patch.py[m[36m:[m395[36m:[m5[36m:[m [1m[31mF841[m local variable 'list_parser' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m22[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1mscripts/bench.py[m[36m:[m23[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1mscripts/bench.py[m[36m:[m28[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1mscripts/bench.py[m[36m:[m111[36m:[m17[36m:[m [1m[31mF841[m local variable 'result' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m168[36m:[m9[36m:[m [1m[31mF841[m local variable 'result' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m212[36m:[m13[36m:[m [1m[31mF841[m local variable 'inference_time' is assigned to but never used
+[1mscripts/bench.py[m[36m:[m393[36m:[m17[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m399[36m:[m17[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m404[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m414[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m427[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/bench.py[m[36m:[m436[36m:[m21[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1mscripts/run_local.py[m[36m:[m73[36m:[m11[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1msrc/app\model\hf_manager.py[m[36m:[m278[36m:[m89[36m:[m [1m[31mE501[m line too long (104 > 88 characters)
+[1msrc/app\model\loader.py[m[36m:[m4[36m:[m56[36m:[m [1m[31mW291[m trailing whitespace
+[1msrc/app\model\loader.py[m[36m:[m118[36m:[m89[36m:[m [1m[31mE501[m line too long (91 > 88 characters)
+[1msrc/app\model\loader.py[m[36m:[m147[36m:[m13[36m:[m [1m[31mE722[m do not use bare 'except'
+[1msrc/app\model\loader.py[m[36m:[m366[36m:[m89[36m:[m [1m[31mE501[m line too long (92 > 88 characters)
+[1msrc/app\model\runner.py[m[36m:[m238[36m:[m89[36m:[m [1m[31mE501[m line too long (94 > 88 characters)
+[1msrc/app\server.py[m[36m:[m22[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m23[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m31[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m32[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m33[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m34[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m35[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m36[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m43[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m45[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m46[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m47[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m48[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/app\server.py[m[36m:[m472[36m:[m89[36m:[m [1m[31mE501[m line too long (97 > 88 characters)
+[1msrc/app\server.py[m[36m:[m587[36m:[m89[36m:[m [1m[31mE501[m line too long (94 > 88 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m19[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m20[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m21[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m26[36m:[m1[36m:[m [1m[31mE402[m module level import not at top of file
+[1msrc/cli\demo_cli.py[m[36m:[m180[36m:[m89[36m:[m [1m[31mE501[m line too long (135 > 88 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m196[36m:[m89[36m:[m [1m[31mE501[m line too long (125 > 88 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m202[36m:[m15[36m:[m [1m[31mF541[m f-string is missing placeholders
+[1msrc/cli\demo_cli.py[m[36m:[m237[36m:[m89[36m:[m [1m[31mE501[m line too long (89 > 88 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m280[36m:[m89[36m:[m [1m[31mE501[m line too long (94 > 88 characters)
+[1msrc/cli\demo_cli.py[m[36m:[m382[36m:[m9[36m:[m [1m[31mF811[m redefinition of unused 'logging' from line 9
+[1mtests/integration\test_api_models.py[m[36m:[m182[36m:[m40[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m186[36m:[m32[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m187[36m:[m52[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/integration\test_api_models.py[m[36m:[m428[36m:[m48[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/integration\test_cli_integration.py[m[36m:[m76[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m91[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m163[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m235[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m277[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m316[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m330[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m397[36m:[m52[36m:[m [1m[31mF811[m redefinition of unused 'call' from line 10
+[1mtests/integration\test_cli_integration.py[m[36m:[m432[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m469[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m584[36m:[m9[36m:[m [1m[31mF841[m local variable 'runner' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m587[36m:[m61[36m:[m [1m[31mF841[m local variable 'mock_print_info' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m648[36m:[m58[36m:[m [1m[31mF841[m local variable 'mock_utils' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m707[36m:[m58[36m:[m [1m[31mF841[m local variable 'mock_utils' is assigned to but never used
+[1mtests/integration\test_cli_integration.py[m[36m:[m790[36m:[m89[36m:[m [1m[31mE501[m line too long (93 > 88 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m798[36m:[m89[36m:[m [1m[31mE501[m line too long (118 > 88 characters)
+[1mtests/integration\test_cli_integration.py[m[36m:[m813[36m:[m40[36m:[m [1m[31mF841[m local variable 'mock_print' is assigned to but never used
+[1mtests/integration\test_model_integration.py[m[36m:[m600[36m:[m48[36m:[m [1m[31mF841[m local variable 'mock_empty_cache' is assigned to but never used
+[1mtests/integration\test_server_endpoints.py[m[36m:[m144[36m:[m89[36m:[m [1m[31mE501[m line too long (144 > 88 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m273[36m:[m89[36m:[m [1m[31mE501[m line too long (89 > 88 characters)
+[1mtests/integration\test_server_endpoints.py[m[36m:[m275[36m:[m21[36m:[m [1m[31mF841[m local variable 'e' is assigned to but never used
+[1mtests/integration\test_server_endpoints.py[m[36m:[m295[36m:[m89[36m:[m [1m[31mE501[m line too long (95 > 88 characters)
+[1mtests/unit\test_hf_manager.py[m[36m:[m39[36m:[m17[36m:[m [1m[31mF841[m local variable 'manager' is assigned to but never used
+[1mtests/unit\test_hf_manager.py[m[36m:[m105[36m:[m41[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m202[36m:[m48[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m203[36m:[m50[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m204[36m:[m49[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m205[36m:[m53[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m233[36m:[m48[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m234[36m:[m50[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m235[36m:[m49[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_hf_manager.py[m[36m:[m236[36m:[m53[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader.py[m[36m:[m154[36m:[m17[36m:[m [1m[31mF841[m local variable 'loader' is assigned to but never used
+[1mtests/unit\test_loader_hf.py[m[36m:[m71[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m105[36m:[m44[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m110[36m:[m53[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m114[36m:[m54[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m204[36m:[m39[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m286[36m:[m44[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m287[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m307[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m318[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m319[36m:[m48[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m320[36m:[m39[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m321[36m:[m42[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m335[36m:[m39[36m:[m [1m[31mE712[m comparison to False should be 'if cond is False:' or 'if not cond:'
+[1mtests/unit\test_loader_hf.py[m[36m:[m336[36m:[m42[36m:[m [1m[31mE712[m comparison to True should be 'if cond is True:' or 'if cond:'
+[1mtests/unit\test_utils.py[m[36m:[m91[36m:[m50[36m:[m [1m[31mF841[m local variable 'timer' is assigned to but never used
+[1mtests/unit\test_utils.py[m[36m:[m98[36m:[m47[36m:[m [1m[31mF811[m redefinition of unused 'mock_open' from line 8
+[1mtools/audit_summary.py[m[36m:[m7[36m:[m1[36m:[m [1m[31mE302[m expected 2 blank lines, found 1
+[1mtools/audit_summary.py[m[36m:[m12[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m14[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m20[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m26[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m32[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m43[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m46[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m49[36m:[m66[36m:[m [1m[31mW291[m trailing whitespace
+[1mtools/audit_summary.py[m[36m:[m52[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m59[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m64[36m:[m1[36m:[m [1m[31mW293[m blank line contains whitespace
+[1mtools/audit_summary.py[m[36m:[m70[36m:[m1[36m:[m [1m[31mE305[m expected 2 blank lines after class or function definition, found 1
+[1mtools/find_incomplete.py[m[36m:[m4[36m:[m89[36m:[m [1m[31mE501[m line too long (91 > 88 characters)

@@ -580,21 +580,20 @@ class TestMainFunction:
             mock_streaming.assert_called_once()
 
     def test_main_no_options(self):
-        """Test main function with no options (should show help)."""
-        runner = click.testing.CliRunner()
-
-        # Import the click command
-        with patch("src.cli.demo_cli.print_system_info") as mock_print_info:
-
-            # Test that calling without options shows help or runs default
-            with patch("sys.argv", ["demo_cli.py"]):
-                try:
-                    main()
-                except SystemExit:
-                    pass
-
-            # Should either show help or run default behavior
-            # (implementation dependent)
+        """Test main function with no options (should run default demo)."""
+        with patch("src.cli.demo_cli.run_demo") as mock_run_demo, \
+             patch("src.cli.demo_cli.print_system_info") as mock_print_info, \
+             patch("sys.argv", ["demo_cli.py"]):
+            
+            try:
+                main()
+            except SystemExit:
+                pass
+            
+            # Should run the default demo
+            mock_run_demo.assert_called_once()
+            # System info should not be called without --system-info flag
+            mock_print_info.assert_not_called()
 
     def test_main_multiple_options(self):
         """Test main function with multiple options."""

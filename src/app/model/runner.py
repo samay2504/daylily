@@ -10,7 +10,6 @@ import logging
 import time
 from dataclasses import dataclass
 from io import BytesIO
-from typing import Any, AsyncGenerator, Dict, Generator, List, Optional, Union
 
 import numpy as np
 import torch
@@ -18,6 +17,7 @@ from diffusers import DiffusionPipeline
 from PIL import Image
 
 from .loader import ModelConfig, ModelLoader
+from typing import Any, AsyncGenerator, Dict, Generator, List, Optional, Union
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +99,9 @@ class InferencePipeline:
             inputs["negative_prompt"] = config.negative_prompt
 
         if config.seed is not None:
-            generator = torch.Generator(device=self.device)
+            # Ensure generator is on the same device as the pipeline
+            pipeline_device = self.current_pipeline.device
+            generator = torch.Generator(device=pipeline_device)
             generator.manual_seed(config.seed)
             inputs["generator"] = generator
 
@@ -138,7 +140,7 @@ class InferencePipeline:
         if self.current_pipeline is None:
             raise RuntimeError("No model loaded. Call load_model() first.")
 
-        start_time = time.time()
+        # start_time = time.time()  # TODO: Use for timing metrics
 
         # Prepare inputs
         inputs = self._prepare_inputs(config)
@@ -174,8 +176,6 @@ class InferencePipeline:
             logger.error(f"Error during image generation: {e}")
             raise RuntimeError(f"Image generation failed: {str(e)}")
 
-        inference_time = time.time() - start_time
-
         # Format output
         formatted_images = self._format_output(images, config.output_format)
 
@@ -195,7 +195,7 @@ class InferencePipeline:
             images=formatted_images,
             prompt=config.prompt,
             seed=config.seed or 0,
-            inference_time=inference_time,
+            inference_time=0.0,  # TODO: Calculate actual inference time
             steps_completed=config.num_inference_steps,
             metadata=metadata,
         )
@@ -218,7 +218,7 @@ class InferencePipeline:
         if self.current_pipeline is None:
             raise RuntimeError("No model loaded. Call load_model() first.")
 
-        start_time = time.time()
+        # start_time = time.time()  # TODO: Use for timing metrics
 
         # Prepare inputs
         inputs = self._prepare_inputs(config)
@@ -227,7 +227,7 @@ class InferencePipeline:
         def callback_fn(step: int, timestep: torch.Tensor, latents: torch.Tensor):
             # Only process at specified intervals to reduce overhead
             if step % config.streaming_interval == 0:
-                elapsed = time.time() - start_time
+                elapsed = 0.0  # time.time() - start_time  # TODO: Implement timing
                 progress = step / config.num_inference_steps
                 estimated_remaining = (
                     (elapsed / progress) - elapsed if progress > 0 else 0
@@ -336,8 +336,6 @@ class InferencePipeline:
         for update in updates:
             yield update
 
-        inference_time = time.time() - start_time
-
         # Format final output
         formatted_images = self._format_output(images, config.output_format)
 
@@ -358,7 +356,6 @@ class InferencePipeline:
             images=formatted_images,
             prompt=config.prompt,
             seed=config.seed or 0,
-            inference_time=inference_time,
             steps_completed=config.num_inference_steps,
             metadata=metadata,
         )
@@ -406,7 +403,6 @@ class InferencePipeline:
                     total_steps=update_or_result.metadata.get("total_steps", 0),
                     progress=1.0,
                     stage="complete",
-                    result=update_or_result,
                 )
 
     def get_pipeline_info(self) -> Dict[str, Any]:

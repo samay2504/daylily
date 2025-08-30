@@ -1,7 +1,7 @@
 """
 Model loading and device management for Daylily AI Avatar.
 
-Handles dynamic device selection, model versioning, and 
+Handles dynamic device selection, model versioning, and
 deterministic execution with Hugging Face integration.
 """
 
@@ -11,13 +11,13 @@ import time
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, Optional, Union
 
 import torch
 import torch.backends.cudnn
 from diffusers import DiffusionPipeline, StableDiffusionPipeline
 
 from .hf_manager import HuggingFaceManager, hf_manager
+from typing import Any, Dict, Optional, Union
 
 logger = logging.getLogger(__name__)
 
@@ -59,6 +59,7 @@ class ModelInfo:
     load_time: float
     checksum: str
     is_hf_model: bool = True
+    pipeline: Optional[Any] = None  # Store the actual pipeline
 
 
 @dataclass
@@ -100,11 +101,17 @@ class ModelLoader:
     def _detect_device(self) -> torch.device:
         """Detect the best available device for inference."""
         if torch.cuda.is_available():
-            device = torch.device("cuda")
-            gpu_name = torch.cuda.get_device_name(0)
-            gpu_memory = torch.cuda.get_device_properties(0).total_memory / 1024**3
-            logger.info(f"Using CUDA device: {gpu_name} ({gpu_memory:.1f} GB)")
-            return device
+            try:
+                device = torch.device("cuda")
+                gpu_name = torch.cuda.get_device_name(0)
+                gpu_memory = torch.cuda.get_device_properties(0).total_memory / 1024**3
+                logger.info(f"Using CUDA device: {gpu_name} ({gpu_memory:.1f} GB)")
+                return device
+            except (AssertionError, RuntimeError) as e:
+                logger.warning(f"CUDA available but device properties inaccessible: {e}")
+                device = torch.device("cpu")
+                logger.warning("Falling back to CPU device - performance will be limited")
+                return device
         elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
             device = torch.device("mps")
             logger.info("Using MPS (Metal Performance Shaders) device")
@@ -116,13 +123,18 @@ class ModelLoader:
 
     def _setup_deterministic_execution(self):
         """Configure PyTorch for deterministic execution with performance optimizations."""
+        import os
+        
         # Set random seeds
         torch.manual_seed(42)
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(42)
 
-        # Configure deterministic algorithms
+        # Configure deterministic algorithms with CuBLAS workspace for CUDA >= 10.2
         try:
+            if torch.cuda.is_available():
+                # Set CuBLAS workspace config to avoid deterministic warnings
+                os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
             torch.use_deterministic_algorithms(True, warn_only=True)
         except Exception as e:
             logger.warning(f"Could not enable deterministic algorithms: {e}")
@@ -144,7 +156,7 @@ class ModelLoader:
                 torch.backends.cuda.enable_mem_efficient_sdp(True)
                 torch.backends.cuda.enable_math_sdp(False)  # Disable slower math SDP
                 logger.info("Enabled memory efficient attention backends")
-            except:
+            except Exception:
                 pass
 
             logger.info("Configured CUDA for optimized deterministic execution")
@@ -248,6 +260,9 @@ class ModelLoader:
 
         # Load the pipeline with fallback logic
         pipeline = self._load_pipeline_with_fallback(config, local_path, target_device)
+        
+        # Update safetensors_used based on the final config state
+        safetensors_used = config.use_safetensors
 
         # Apply optimizations
         pipeline = self._apply_optimizations(pipeline, config, target_device)
@@ -270,6 +285,7 @@ class ModelLoader:
             load_time=time.time() - start_time,
             checksum=checksum,
             is_hf_model=bool(model_id),
+            pipeline=pipeline,  # Store the optimized pipeline
         )
 
         # Cache the loaded model
@@ -363,12 +379,16 @@ class ModelLoader:
         return self._get_pipeline_from_model_info(model_info)
 
     def _get_pipeline_from_model_info(self, model_info: ModelInfo) -> DiffusionPipeline:
-        """Extract pipeline from model info (temporary implementation for compatibility)."""
-        # For now, reload the pipeline using the config
-        # In a full implementation, we'd store the pipeline in model_info
-        return self._load_pipeline_with_fallback(
-            model_info.config, model_info.local_path, model_info.device
-        )
+        """Extract pipeline from model info."""
+        if model_info.pipeline is not None:
+            return model_info.pipeline
+        else:
+            # Fallback: reload with optimizations applied
+            pipeline = self._load_pipeline_with_fallback(
+                model_info.config, model_info.local_path, model_info.device
+            )
+            pipeline = self._apply_optimizations(pipeline, model_info.config, model_info.device)
+            return pipeline
 
     def _apply_optimizations(
         self, pipeline: DiffusionPipeline, config: ModelConfig, target_device: str
@@ -414,20 +434,24 @@ class ModelLoader:
 
         # Smart memory management based on available VRAM
         if target_device == "cuda" and torch.cuda.is_available():
-            total_vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
-            if total_vram <= 8.0:  # For GPUs with 8GB or less VRAM
-                if config.enable_cpu_offload:
-                    # Use model CPU offload for better memory efficiency
-                    pipeline.enable_model_cpu_offload()
-                    logger.info("Enabled model CPU offload for memory optimization")
+            try:
+                total_vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
+                if total_vram <= 8.0:  # For GPUs with 8GB or less VRAM
+                    if config.enable_cpu_offload:
+                        # Use model CPU offload for better memory efficiency
+                        pipeline.enable_model_cpu_offload()
+                        logger.info("Enabled model CPU offload for memory optimization")
+                    else:
+                        # Use VAE slicing to reduce memory usage
+                        if hasattr(pipeline, "enable_vae_slicing"):
+                            pipeline.enable_vae_slicing()
+                            logger.info("Enabled VAE slicing for memory optimization")
                 else:
-                    # Use VAE slicing to reduce memory usage
-                    if hasattr(pipeline, "enable_vae_slicing"):
-                        pipeline.enable_vae_slicing()
-                        logger.info("Enabled VAE slicing for memory optimization")
-            else:
-                # For higher VRAM GPUs, prioritize speed
-                logger.info("High VRAM detected, optimizing for speed over memory")
+                    # For higher VRAM GPUs, prioritize speed
+                    logger.info("High VRAM detected, optimizing for speed over memory")
+            except (AssertionError, RuntimeError) as e:
+                logger.warning(f"Could not access CUDA device properties: {e}")
+                logger.info("Using default memory optimizations")
 
         # Enable memory efficient attention backends if not using xformers
         if not config.enable_xformers and hasattr(pipeline, "unet"):
@@ -480,16 +504,25 @@ class ModelLoader:
         }
 
         if torch.cuda.is_available():
-            info.update(
-                {
-                    "cuda_version": torch.version.cuda,
-                    "gpu_name": torch.cuda.get_device_name(0),
-                    "gpu_memory_total": torch.cuda.get_device_properties(0).total_memory
-                    / 1024**3,
-                    "gpu_memory_allocated": torch.cuda.memory_allocated() / 1024**3,
-                    "gpu_memory_cached": torch.cuda.memory_reserved() / 1024**3,
-                }
-            )
+            try:
+                info.update(
+                    {
+                        "cuda_version": torch.version.cuda,
+                        "gpu_name": torch.cuda.get_device_name(0),
+                        "gpu_memory_total": torch.cuda.get_device_properties(0).total_memory
+                        / 1024**3,
+                        "gpu_memory_allocated": torch.cuda.memory_allocated() / 1024**3,
+                        "gpu_memory_cached": torch.cuda.memory_reserved() / 1024**3,
+                    }
+                )
+            except (AssertionError, RuntimeError) as e:
+                info.update(
+                    {
+                        "cuda_version": torch.version.cuda,
+                        "gpu_error": str(e),
+                        "gpu_accessible": False,
+                    }
+                )
         elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
             info.update(
                 {

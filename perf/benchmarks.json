@@ -1,0 +1,41 @@
+{
+  "device_info": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.5",
+    "cpu_count": 16,
+    "architecture": [
+      "64bit",
+      "WindowsPE"
+    ],
+    "total_memory_gb": 15.403575897216797,
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "gpu_count": 1,
+    "gpu_devices": [
+      {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_gb": 5.99951171875,
+        "compute_capability": "8.6"
+      }
+    ],
+    "mps_available": false
+  },
+  "model_info": {
+    "model_id": "segmind/tiny-sd",
+    "torch_dtype": "torch.float16",
+    "device": "cuda"
+  },
+  "latency_stats": {},
+  "memory_stats": {},
+  "throughput_stats": {},
+  "error_rate": 1.0,
+  "test_config": {
+    "model": "segmind/tiny-sd",
+    "device": "auto",
+    "latency_iterations": 3,
+    "throughput_duration": 30,
+    "cold_start_iterations": 2,
+    "quick_mode": true
+  },
+  "timestamp": 1756509547.2970934
+}

@@ -57,7 +57,7 @@ class TestHuggingFaceManager:
         mock_hf_api.list_models.return_value = [mock_model]
 
         # Test
-        result = hf_manager.list_models(query="stable-diffusion", limit=10)
+        result = hf_manager.list_models(query="stable-diffusion")
 
         # Assertions
         assert len(result) == 1

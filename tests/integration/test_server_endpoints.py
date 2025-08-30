@@ -149,10 +149,10 @@ class TestGenerationEndpoints:
                     self.seed = 42
                     self.prompt = "A beautiful landscape"
 
-            async def mock_generate_async(*args, **kwargs):
+            def mock_generate(*args, **kwargs):
                 return MockResult()
 
-            mock_pipeline.generate_async = mock_generate_async
+            mock_pipeline.generate = mock_generate
 
             request_data = {
                 "prompt": "A beautiful landscape",
@@ -248,7 +248,6 @@ class TestWebSocketEndpoints:
                     images=["data:image/png;base64,test"],
                     prompt="test",
                     seed=12345,
-                    inference_time=1.0,
                     steps_completed=20,
                     metadata={},
                 )
@@ -378,9 +377,9 @@ class TestModelManagementEndpoints:
             response = client.get("/models")
             assert response.status_code == 200
             data = response.json()
-            assert "stable-diffusion" in data
+            assert "stable-diffusion" in data["loaded_models"]
             assert (
-                data["stable-diffusion"]["model_id"] == "runwayml/stable-diffusion-v1-5"
+                data["loaded_models"]["stable-diffusion"]["model_id"] == "runwayml/stable-diffusion-v1-5"
             )
 
     def test_list_models_error(self, client, mock_loader):

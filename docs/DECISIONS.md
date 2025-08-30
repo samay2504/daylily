@@ -4,6 +4,37 @@ This document records key technical decisions made during the development of Day
 
 ## Decision Log
 
+### GPU-001: GPU Allocation Fix (2025-08-30)
+
+**Context**: The application loaded models successfully but `torch.cuda.memory_allocated()` reported zero GPU allocation during local demo runs. All pipeline components (UNet, VAE, text encoder) remained on CPU despite CUDA being available.
+
+**Root Cause Analysis**:
+1. **ModelLoader** correctly detected CUDA device (`cuda`)
+2. **Model loading** with `load_model()` correctly applied optimizations including `pipeline.to(target_device)`
+3. **Pipeline retrieval** via `load_diffusion_model()` bypassed the optimized pipeline by reloading without optimizations
+
+The issue was in the backward compatibility layer: `load_diffusion_model()` called `_get_pipeline_from_model_info()` which reloaded the pipeline using `_load_pipeline_with_fallback()` but **did not** apply `_apply_optimizations()`.
+
+**Decision**: Modified the ModelInfo data structure and pipeline retrieval:
+1. **Enhanced ModelInfo**: Added `pipeline: Optional[Any] = None` field to store the optimized pipeline
+2. **Updated load_model()**: Store the optimized pipeline in `ModelInfo.pipeline` 
+3. **Fixed _get_pipeline_from_model_info()**: Return the stored optimized pipeline instead of reloading
+
+**Rationale**:
+- **Store optimized pipeline**: Preserves the device placement and optimization work
+- **Fallback for missing pipeline**: Ensures compatibility with existing cached models
+- **Minimal code changes**: Leverages existing optimization infrastructure
+
+**Impact**:
+- ✅ GPU memory allocation now shows ~2.4GB during model loading
+- ✅ All pipeline components moved to CUDA device
+- ✅ Backward compatibility maintained via fallback logic
+- ✅ No performance regression (avoids redundant model loading)
+
+**Testing**: Diagnostic script confirms GPU allocation: `GPU Memory - Allocated: 2.42 GB, Reserved: 2.46 GB`
+
+---
+
 ### HF-001: Hugging Face Hub Integration (2025-08-30)
 
 **Context**: Need to support dynamic model loading from Hugging Face Hub with safetensors preference.

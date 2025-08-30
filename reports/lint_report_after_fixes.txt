@@ -1,0 +1,297 @@
+scripts/apply_patch.py:142:33: E999 SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
+scripts/bench.py:21:1: E402 module level import not at top of file
+scripts/bench.py:22:1: E402 module level import not at top of file
+scripts/bench.py:27:1: F401 'src.app.utils.PerformanceProfiler' imported but unused
+scripts/bench.py:27:1: E402 module level import not at top of file
+scripts/bench.py:52:6: F821 undefined name 'Dict'
+scripts/bench.py:91:43: F821 undefined name 'List'
+scripts/bench.py:92:6: F821 undefined name 'Dict'
+scripts/bench.py:109:17: F841 local variable 'start_time' is assigned to but never used
+scripts/bench.py:111:37: F821 undefined name 'inference_time'
+scripts/bench.py:112:34: F821 undefined name 'inference_time'
+scripts/bench.py:115:55: F821 undefined name 'inference_time'
+scripts/bench.py:148:6: F821 undefined name 'Dict'
+scripts/bench.py:194:6: F821 undefined name 'Dict'
+scripts/bench.py:206:13: F841 local variable 'inference_start' is assigned to but never used
+scripts/bench.py:209:28: F821 undefined name 'result'
+scripts/bench.py:249:5: F821 undefined name 'result'
+scripts/bench.py:261:5: F821 undefined name 'result'
+scripts/bench.py:280:9: F821 undefined name 'result'
+scripts/bench.py:287:9: F821 undefined name 'result'
+scripts/bench.py:303:9: F821 undefined name 'result'
+scripts/bench.py:309:9: F821 undefined name 'result'
+scripts/bench.py:313:9: F821 undefined name 'result'
+scripts/bench.py:318:28: F821 undefined name 'result'
+scripts/bench.py:319:29: F821 undefined name 'result'
+scripts/bench.py:322:13: F821 undefined name 'result'
+scripts/bench.py:323:15: F821 undefined name 'result'
+scripts/bench.py:326:9: F821 undefined name 'result'
+scripts/bench.py:332:9: F821 undefined name 'result'
+scripts/bench.py:337:12: F821 undefined name 'result'
+scripts/bench.py:385:17: F541 f-string is missing placeholders
+scripts/bench.py:391:17: F541 f-string is missing placeholders
+scripts/bench.py:396:21: F541 f-string is missing placeholders
+scripts/bench.py:406:21: F541 f-string is missing placeholders
+scripts/bench.py:419:21: F541 f-string is missing placeholders
+scripts/bench.py:428:21: F541 f-string is missing placeholders
+scripts/bench.py:486:18: F821 undefined name 'result'
+scripts/bench.py:493:23: F821 undefined name 'result'
+scripts/bench.py:494:21: F821 undefined name 'result'
+scripts/bench.py:500:8: F821 undefined name 'result'
+scripts/bench.py:501:20: F821 undefined name 'result'
+scripts/bench.py:504:8: F821 undefined name 'result'
+scripts/bench.py:504:49: F821 undefined name 'result'
+scripts/bench.py:505:21: F821 undefined name 'result'
+scripts/bench.py:508:34: F821 undefined name 'result'
+scripts/run_local.py:30:9: F401 'src.app.server.app' imported but unused
+scripts/run_local.py:73:11: F541 f-string is missing placeholders
+src/app\model\hf_manager.py:331:17: E999 IndentationError: unexpected indent
+src/app\model\loader.py:4:56: W291 trailing whitespace
+src/app\model\loader.py:19:1: F401 '.hf_manager.HuggingFaceManager' imported but unused
+src/app\model\loader.py:37:14: F821 undefined name 'Optional'
+src/app\model\loader.py:39:18: F821 undefined name 'Optional'
+src/app\model\loader.py:44:16: F821 undefined name 'Optional'
+src/app\model\loader.py:54:14: F821 undefined name 'Optional'
+src/app\model\loader.py:86:35: F821 undefined name 'Optional'
+src/app\model\loader.py:86:44: F821 undefined name 'Union'
+src/app\model\loader.py:93:29: F821 undefined name 'Dict'
+src/app\model\loader.py:93:39: F821 undefined name 'Any'
+src/app\model\loader.py:94:30: F821 undefined name 'Dict'
+src/app\model\loader.py:117:89: E501 line too long (91 > 88 characters)
+src/app\model\loader.py:151:60: F821 undefined name 'Optional'
+src/app\model\loader.py:173:19: F821 undefined name 'Optional'
+src/app\model\loader.py:174:21: F821 undefined name 'Optional'
+src/app\model\loader.py:175:17: F821 undefined name 'Optional'
+src/app\model\loader.py:176:17: F821 undefined name 'Optional'
+src/app\model\loader.py:365:89: E501 line too long (92 > 88 characters)
+src/app\model\loader.py:451:49: F821 undefined name 'Optional'
+src/app\model\loader.py:470:37: F821 undefined name 'Dict'
+src/app\model\loader.py:474:34: F821 undefined name 'Dict'
+src/app\model\loader.py:474:44: F821 undefined name 'Any'
+src/app\model\runner.py:29:22: F821 undefined name 'Optional'
+src/app\model\runner.py:34:11: F821 undefined name 'Optional'
+src/app\model\runner.py:45:13: F821 undefined name 'List'
+src/app\model\runner.py:45:18: F821 undefined name 'Union'
+src/app\model\runner.py:50:15: F821 undefined name 'Dict'
+src/app\model\runner.py:50:25: F821 undefined name 'Any'
+src/app\model\runner.py:60:25: F821 undefined name 'Optional'
+src/app\model\runner.py:60:34: F821 undefined name 'Union'
+src/app\model\runner.py:79:32: F821 undefined name 'Optional'
+src/app\model\runner.py:87:59: F821 undefined name 'Dict'
+src/app\model\runner.py:87:69: F821 undefined name 'Any'
+src/app\model\runner.py:108:23: F821 undefined name 'List'
+src/app\model\runner.py:109:10: F821 undefined name 'List'
+src/app\model\runner.py:109:15: F821 undefined name 'Union'
+src/app\model\runner.py:140:9: F841 local variable 'start_time' is assigned to but never used
+src/app\model\runner.py:149:26: F821 undefined name 'result'
+src/app\model\runner.py:200:10: F821 undefined name 'Generator'
+src/app\model\runner.py:233:89: E501 line too long (94 > 88 characters)
+src/app\model\runner.py:327:22: F821 undefined name 'result'
+src/app\model\runner.py:372:10: F821 undefined name 'AsyncGenerator'
+src/app\model\runner.py:402:36: F821 undefined name 'Dict'
+src/app\model\runner.py:402:46: F821 undefined name 'Any'
+src/app\model\runner.py:432:11: F821 undefined name 'Optional'
+src/app\server.py:7:1: F401 'asyncio' imported but unused
+src/app\server.py:8:1: F401 'json' imported but unused
+src/app\server.py:9:1: F401 'logging' imported but unused
+src/app\server.py:21:1: E402 module level import not at top of file
+src/app\server.py:22:1: E402 module level import not at top of file
+src/app\server.py:30:1: E402 module level import not at top of file
+src/app\server.py:31:1: E402 module level import not at top of file
+src/app\server.py:32:1: F401 'fastapi.responses.JSONResponse' imported but unused
+src/app\server.py:32:1: F401 'fastapi.responses.StreamingResponse' imported but unused
+src/app\server.py:32:1: E402 module level import not at top of file
+src/app\server.py:33:1: E402 module level import not at top of file
+src/app\server.py:34:1: E402 module level import not at top of file
+src/app\server.py:35:1: F401 'prometheus_client.Counter' imported but unused
+src/app\server.py:35:1: F401 'prometheus_client.Gauge' imported but unused
+src/app\server.py:35:1: F401 'prometheus_client.Histogram' imported but unused
+src/app\server.py:35:1: E402 module level import not at top of file
+src/app\server.py:42:1: E402 module level import not at top of file
+src/app\server.py:44:1: E402 module level import not at top of file
+src/app\server.py:45:1: E402 module level import not at top of file
+src/app\server.py:46:1: F401 '.model.runner.StreamingUpdate' imported but unused
+src/app\server.py:46:1: E402 module level import not at top of file
+src/app\server.py:47:1: E402 module level import not at top of file
+src/app\server.py:65:15: F821 undefined name 'Optional'
+src/app\server.py:66:21: F821 undefined name 'Optional'
+src/app\server.py:67:21: F821 undefined name 'Dict'
+src/app\server.py:78:22: F821 undefined name 'Optional'
+src/app\server.py:85:11: F821 undefined name 'Optional'
+src/app\server.py:91:15: F821 undefined name 'Optional'
+src/app\server.py:100:15: F821 undefined name 'Optional'
+src/app\server.py:110:11: F821 undefined name 'List'
+src/app\server.py:113:19: F821 undefined name 'Optional'
+src/app\server.py:114:19: F821 undefined name 'Optional'
+src/app\server.py:116:24: F821 undefined name 'List'
+src/app\server.py:117:18: F821 undefined name 'List'
+src/app\server.py:118:17: F821 undefined name 'List'
+src/app\server.py:119:23: F821 undefined name 'List'
+src/app\server.py:122:20: F821 undefined name 'Dict'
+src/app\server.py:122:30: F821 undefined name 'Any'
+src/app\server.py:128:13: F821 undefined name 'List'
+src/app\server.py:128:18: F821 undefined name 'Dict'
+src/app\server.py:128:28: F821 undefined name 'Any'
+src/app\server.py:137:13: F821 undefined name 'List'
+src/app\server.py:142:15: F821 undefined name 'Dict'
+src/app\server.py:142:25: F821 undefined name 'Any'
+src/app\server.py:152:18: F821 undefined name 'Dict'
+src/app\server.py:152:28: F821 undefined name 'Any'
+src/app\server.py:153:17: F821 undefined name 'Dict'
+src/app\server.py:153:27: F821 undefined name 'Any'
+src/app\server.py:154:20: F821 undefined name 'Dict'
+src/app\server.py:154:30: F821 undefined name 'Any'
+src/app\server.py:161:11: F821 undefined name 'Dict'
+src/app\server.py:161:21: F821 undefined name 'Any'
+src/app\server.py:349:13: F841 local variable 'start_time' is assigned to but never used
+src/app\server.py:360:13: F841 local variable 'inference_config' is assigned to but never used
+src/app\server.py:377:44: F821 undefined name 'inference_time'
+src/app\server.py:381:23: F821 undefined name 'result'
+src/app\server.py:385:24: F821 undefined name 'result'
+src/app\server.py:386:24: F821 undefined name 'result'
+src/app\server.py:387:22: F821 undefined name 'result'
+src/app\server.py:388:33: F821 undefined name 'result'
+src/app\server.py:389:26: F821 undefined name 'result'
+src/app\server.py:467:89: E501 line too long (97 > 88 characters)
+src/app\server.py:474:35: F821 undefined name 'result'
+src/app\server.py:475:35: F821 undefined name 'result'
+src/app\server.py:476:33: F821 undefined name 'result'
+src/app\server.py:477:43: F821 undefined name 'result'
+src/app\server.py:478:44: F821 undefined name 'result'
+src/app\server.py:479:37: F821 undefined name 'result'
+src/app\server.py:508:8: F821 undefined name 'Optional'
+src/app\server.py:581:89: E501 line too long (94 > 88 characters)
+src/app\server.py:630:46: F821 undefined name 'Optional'
+src/app\utils.py:112:15: E999 IndentationError: unindent does not match any outer indentation level
+src/cli\demo_cli.py:201:10: E999 IndentationError: expected an indented block after 'with' statement on line 199
+tests/conftest.py:7:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/conftest.py:19:10: F821 undefined name 'tempfile'
+tests/integration\test_api_models.py:5:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/integration\test_api_models.py:182:40: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/integration\test_api_models.py:186:32: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/integration\test_api_models.py:187:52: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/integration\test_api_models.py:428:48: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/integration\test_api_models.py:468:20: F821 undefined name 'result'
+tests/integration\test_api_models.py:469:24: F821 undefined name 'result'
+tests/integration\test_cli_integration.py:8:1: F401 'sys' imported but unused
+tests/integration\test_cli_integration.py:9:1: F401 'io.StringIO' imported but unused
+tests/integration\test_cli_integration.py:10:1: F401 'unittest.mock.call' imported but unused
+tests/integration\test_cli_integration.py:76:52: F811 redefinition of unused 'call' from line 10
+tests/integration\test_cli_integration.py:91:52: F811 redefinition of unused 'call' from line 10
+tests/integration\test_cli_integration.py:163:40: F841 local variable 'mock_print' is assigned to but never used
+tests/integration\test_cli_integration.py:235:52: F811 redefinition of unused 'call' from line 10
+tests/integration\test_cli_integration.py:277:52: F811 redefinition of unused 'call' from line 10
+tests/integration\test_cli_integration.py:316:52: F811 redefinition of unused 'call' from line 10
+tests/integration\test_cli_integration.py:330:40: F841 local variable 'mock_print' is assigned to but never used
+tests/integration\test_cli_integration.py:397:52: F811 redefinition of unused 'call' from line 10
+tests/integration\test_cli_integration.py:432:40: F841 local variable 'mock_print' is assigned to but never used
+tests/integration\test_cli_integration.py:469:40: F841 local variable 'mock_print' is assigned to but never used
+tests/integration\test_cli_integration.py:584:9: F841 local variable 'runner' is assigned to but never used
+tests/integration\test_cli_integration.py:587:61: F841 local variable 'mock_print_info' is assigned to but never used
+tests/integration\test_cli_integration.py:648:58: F841 local variable 'mock_utils' is assigned to but never used
+tests/integration\test_cli_integration.py:707:58: F841 local variable 'mock_utils' is assigned to but never used
+tests/integration\test_cli_integration.py:745:17: F401 'src.cli.demo_cli.main' imported but unused
+tests/integration\test_cli_integration.py:790:89: E501 line too long (93 > 88 characters)
+tests/integration\test_cli_integration.py:798:89: E501 line too long (118 > 88 characters)
+tests/integration\test_cli_integration.py:813:40: F841 local variable 'mock_print' is assigned to but never used
+tests/integration\test_model_integration.py:8:1: F401 'os' imported but unused
+tests/integration\test_model_integration.py:10:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/integration\test_model_integration.py:25:14: F821 undefined name 'tempfile'
+tests/integration\test_model_integration.py:115:9: F841 local variable 'loader' is assigned to but never used
+tests/integration\test_model_integration.py:118:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:132:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:137:9: F841 local variable 'loader' is assigned to but never used
+tests/integration\test_model_integration.py:139:9: F841 local variable 'config' is assigned to but never used
+tests/integration\test_model_integration.py:146:16: F821 undefined name 'result'
+tests/integration\test_model_integration.py:152:9: F841 local variable 'loader' is assigned to but never used
+tests/integration\test_model_integration.py:158:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:164:9: F841 local variable 'loader' is assigned to but never used
+tests/integration\test_model_integration.py:170:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:174:9: F841 local variable 'loader' is assigned to but never used
+tests/integration\test_model_integration.py:176:9: F841 local variable 'config' is assigned to but never used
+tests/integration\test_model_integration.py:191:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:351:16: F821 undefined name 'result'
+tests/integration\test_model_integration.py:363:16: F821 undefined name 'result'
+tests/integration\test_model_integration.py:402:9: F401 'base64' imported but unused
+tests/integration\test_model_integration.py:403:9: F401 'io' imported but unused
+tests/integration\test_model_integration.py:415:24: F821 undefined name 'result'
+tests/integration\test_model_integration.py:416:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:424:9: F841 local variable 'mock_array' is assigned to but never used
+tests/integration\test_model_integration.py:431:13: F401 'base64' imported but unused
+tests/integration\test_model_integration.py:432:13: F401 'io' imported but unused
+tests/integration\test_model_integration.py:444:28: F821 undefined name 'result'
+tests/integration\test_model_integration.py:445:24: F821 undefined name 'result'
+tests/integration\test_model_integration.py:456:9: F841 local variable 'inputs' is assigned to but never used
+tests/integration\test_model_integration.py:470:32: F821 undefined name 'result'
+tests/integration\test_model_integration.py:471:34: F821 undefined name 'result'
+tests/integration\test_model_integration.py:472:24: F821 undefined name 'result'
+tests/integration\test_model_integration.py:538:20: F821 undefined name 'result'
+tests/integration\test_model_integration.py:585:48: F841 local variable 'mock_empty_cache' is assigned to but never used
+tests/integration\test_server_endpoints.py:8:1: F401 'asyncio' imported but unused
+tests/integration\test_server_endpoints.py:9:1: F401 'json' imported but unused
+tests/integration\test_server_endpoints.py:144:89: E501 line too long (144 > 88 characters)
+tests/integration\test_server_endpoints.py:272:89: E501 line too long (89 > 88 characters)
+tests/integration\test_server_endpoints.py:274:21: F841 local variable 'e' is assigned to but never used
+tests/integration\test_server_endpoints.py:294:89: E501 line too long (95 > 88 characters)
+tests/unit\test_hf_manager.py:6:1: F401 'pathlib.Path' imported but unused
+tests/unit\test_hf_manager.py:7:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/unit\test_hf_manager.py:39:17: F841 local variable 'manager' is assigned to but never used
+tests/unit\test_hf_manager.py:62:20: F821 undefined name 'result'
+tests/unit\test_hf_manager.py:63:16: F821 undefined name 'result'
+tests/unit\test_hf_manager.py:64:16: F821 undefined name 'result'
+tests/unit\test_hf_manager.py:65:16: F821 undefined name 'result'
+tests/unit\test_hf_manager.py:104:41: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_hf_manager.py:147:20: F821 undefined name 'result'
+tests/unit\test_hf_manager.py:200:48: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_hf_manager.py:201:50: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_hf_manager.py:202:49: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_hf_manager.py:203:53: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_hf_manager.py:231:48: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_hf_manager.py:232:50: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_hf_manager.py:233:49: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_hf_manager.py:234:53: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_loader.py:5:1: F401 'pathlib.Path' imported but unused
+tests/unit\test_loader.py:6:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/unit\test_loader.py:120:24: F821 undefined name 'result'
+tests/unit\test_loader.py:153:17: F841 local variable 'loader' is assigned to but never used
+tests/unit\test_loader_hf.py:5:1: F401 'pathlib.Path' imported but unused
+tests/unit\test_loader_hf.py:6:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/unit\test_loader_hf.py:71:39: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:105:44: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_loader_hf.py:110:53: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:114:54: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_loader_hf.py:204:39: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_loader_hf.py:256:9: F841 local variable 'config' is assigned to but never used
+tests/unit\test_loader_hf.py:261:20: F821 undefined name 'result'
+tests/unit\test_loader_hf.py:285:44: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:286:39: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:306:39: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:317:39: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:318:48: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:319:39: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_loader_hf.py:320:42: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_loader_hf.py:334:39: E712 comparison to False should be 'if cond is False:' or 'if not cond:'
+tests/unit\test_loader_hf.py:335:42: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+tests/unit\test_runner.py:5:1: F401 'unittest.mock.MagicMock' imported but unused
+tests/unit\test_runner.py:9:1: F401 'torch' imported but unused
+tests/unit\test_runner.py:82:9: F841 local variable 'pipeline' is assigned to but never used
+tests/unit\test_runner.py:88:16: F821 undefined name 'result'
+tests/unit\test_runner.py:89:16: F821 undefined name 'result'
+tests/unit\test_runner.py:96:9: F841 local variable 'pipeline' is assigned to but never used
+tests/unit\test_runner.py:100:9: F841 local variable 'images' is assigned to but never used
+tests/unit\test_runner.py:102:20: F821 undefined name 'result'
+tests/unit\test_runner.py:110:9: F841 local variable 'pipeline' is assigned to but never used
+tests/unit\test_runner.py:114:9: F841 local variable 'images' is assigned to but never used
+tests/unit\test_runner.py:116:20: F821 undefined name 'result'
+tests/unit\test_runner.py:117:16: F821 undefined name 'result'
+tests/unit\test_runner.py:166:16: F821 undefined name 'result'
+tests/unit\test_runner.py:167:16: F821 undefined name 'result'
+tests/unit\test_runner.py:168:16: F821 undefined name 'result'
+tests/unit\test_runner.py:169:27: F821 undefined name 'result'
+tests/unit\test_runner.py:170:16: F821 undefined name 'result'
+tests/unit\test_utils.py:107:13: E999 IndentationError: unexpected indent
+tools/find_incomplete.py:4:89: E501 line too long (91 > 88 characters)
+tools/find_incomplete.py:7:1: F401 'os' imported but unused
+tools/fix_lint_issues.py:6:1: F401 'ast' imported but unused
+tools/fix_lint_issues.py:114:89: E501 line too long (129 > 88 characters)
+tools/fix_lint_issues.py:118:89: E501 line too long (94 > 88 characters)
